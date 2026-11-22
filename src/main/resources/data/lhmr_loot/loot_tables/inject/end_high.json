@@ -1,0 +1,103 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.65
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:meteoric_iron_big_fragment",
+          "weight": 18,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 3
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:meteoric_iron_block",
+          "weight": 22
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:meteorite_disk",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:whetstone",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:flame_gem",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:ice_gem",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:sharp_gem",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:poison_gem",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:blood_gem",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:heavy_gem",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:lightning_gem",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:dark_gem",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:holy_gem",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:soul_gem",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lhmiracleroad:ancient_core",
+          "weight": 9
+        }
+      ]
+    }
+  ]
+}

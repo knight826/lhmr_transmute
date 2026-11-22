@@ -1,0 +1,79 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GPL-3.0"
+
+[[mods]]
+modId="lhmr_transmute"
+version="3.2.2"
+displayName="Lhmr 武器法术质变（v3.2.0：十八流派 · 饕魔/辉石反应）"
+logoFile="logo.png"
+authors="knight826, dsh"
+credits="致敬与致谢：lhmiracleroad 作者 lhkongyu（GPL-3.0）；Spell Reaction 作者 Inolia Zaicek；Iron's Spells & Spellbooks 及其附属学派作者；ISS Elden Ring 及其粒子库作者 shuimo0413（GitHub）。"
+description='''
+用 lhmr 的强化台，把各流派的「卷轴撰写台标志物」熔进武器，给武器打上法术质变：
+近战伤害减半，命中时追加一段「2 + 武器攻击/2」的对应学派法术伤害。
+追加伤害与原版 ISS 法术同管道（吃法术强度、学派强度、法术抗性、护甲，
+触发 SpellDamageEvent），并参与 Spell Reaction 的派系附着与反应判定。
+
+A 批九个铁魔法本体学派：炽焰（烈焰棒）、冰霜（冰封骨头）、雷霆（雷电瓶）、
+神圣（神圣珍珠）、末影（末影珍珠）、猩红（猩红精华瓶）、唤魔（绿宝石）、
+自然（毒马铃薯）、邪术（回响碎片）。
+
+B 批五个附属学派：源流（珍珠）、岩土（泥峭棒）、深渊（晶化珊瑚）、
+械术（红石）、疾风（羽毛），命中粒子按原法术效果逐流派定制。
+
+C/D 批：奥术（奥术烬）、律灵（音符标志物）、饕餮（食灵百味瓶）、
+星辉（辉石标志物）；后两者带自建附着与泛用反应。
+'''
+
+[[mixins]]
+config="lhmr_transmute.mixins.json"
+
+[[dependencies.lhmr_transmute]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.lhmr_transmute]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.lhmr_transmute]]
+    modId="lhmiracleroad"
+    mandatory=true
+    versionRange="[1.9,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.lhmr_transmute]]
+    modId="irons_spellbooks"
+    mandatory=true
+    versionRange="[1.20,1.21)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.lhmr_transmute]]
+    modId="spell_reaction"
+    mandatory=true
+    versionRange="[1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.lhmr_transmute]]
+    modId="apprentice_codex"
+    mandatory=false
+    versionRange="[1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.lhmr_transmute]]
+    modId="tunes_n_tomes"
+    mandatory=false
+    versionRange="[1.0,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,29 @@
+{
+  "name": "Gluttony",
+  "icon": "farmers_spell:foodgeist_seasoning",
+  "category": "spell_reaction:chapter_12_special",
+  "sortnum": 7,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Trigger",
+      "text": "$(l)When$()$(br)Hit with a Gluttony weapon while the target carries another school's mark; or hit a Gluttony-marked target with another school.$(br2)$(l)Groups$()$(br)Partners in one group share a rule; 7 rules in total."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Group rules I",
+      "text": "$(li)$(l)Devour Element$() (fire·ice·lightning·aqua)$(br)+4 hunger, +2 saturation, +8％ attack for 6s.$(br2)$(li)$(l)Devour Divinity$() (holy·ender·eldritch)$(br)target −10％ spell resist, regeneration 5s."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Group rules II",
+      "text": "$(li)$(l)Devour Flesh$() (blood·nature·evocation)$(br)heal 15％ of max health.$(br2)$(li)$(l)Devour Arcana$() (geo·abyssal·technomancy·wind·sound·arcane)$(br)−25％ next cooldown, target −10％ speed."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Signature",
+      "text": "$(li)$(l)Holy Feast$() (holy) −10％ resist, regeneration, +2 absorption hearts.$(br2)$(li)$(l)Wild Feast$() (blood) steal 15％ of the hit, +10％ attack 8s.$(br2)$(li)$(l)Star Eclipse$() (Glintstone) feed, target −8％ resist.$(br2)$(l)Notes$()$(br)Duration scales with Reaction Mastery; reactions share the Reaction Cooldown."
+    }
+  ]
+}

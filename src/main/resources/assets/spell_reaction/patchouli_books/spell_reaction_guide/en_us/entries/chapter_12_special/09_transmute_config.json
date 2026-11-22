@@ -1,0 +1,19 @@
+{
+  "name": "Config & Reaction Text",
+  "icon": "minecraft:comparator",
+  "category": "spell_reaction:chapter_12_special",
+  "sortnum": 9,
+  "read_by_default": false,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Switches",
+      "text": "All switches of $(l)Lhmr Weapon Spell Transmutation$(/l) live in $(l)config/lhmr_transmute-common.toml$(/l) (editable via Configured).$(br2)$(li)$(l)gems.use_gem_tiers$(/l): false (default) keeps Lhmr's original gem tiers; true uses this mod's three tiers (iron / netherite / ancient).$(li)$(l)reactions.enable_gluttony_glintstone$(/l): whether Gluttony and Glintstone reactions work at all.$(li)$(l)reactions.simplified_gluttony_glintstone$(/l): false (default) = detailed group rules; true = only two generic reactions.$(li)$(l)reactions.short_reaction_text$(/l): false (default) keeps Spell Reaction's own wording; true switches to this mod's short text."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two text styles",
+      "text": "$(l)Off (default)$(l)$(br)Spell Reaction's original sentence with numbers, e.g. $(o)Melt - damage increased$(/l).$(br2)$(l)On$(/l)$(br)One short line, e.g. $(6)Void Refraction: refracts damage to nearby hostiles$(/l).$(br2)Only the message changes; judgement, effects, cooldown and NBT stay untouched.$(br2)When off, generic-vs-generic pairs keep Spell Reaction's own naming (lower element id wins), which may differ from the school that actually takes effect."
+    }
+  ]
+}

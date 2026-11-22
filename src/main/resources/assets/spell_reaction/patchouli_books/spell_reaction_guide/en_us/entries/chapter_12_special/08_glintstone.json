@@ -1,0 +1,29 @@
+{
+  "name": "Glintstone",
+  "icon": "iss_elden_ring:origin_glintstone",
+  "category": "spell_reaction:chapter_12_special",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Trigger",
+      "text": "$(l)When$()$(br)Hit with a Glintstone weapon while the target carries another school's mark; or hit a Glintstone-marked target with another school.$(br2)$(l)Groups$()$(br)Partners in one group share a rule; 7 rules in total."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Group rules I",
+      "text": "$(li)$(l)Star Refraction$() (fire·ice·lightning·aqua)$(br)target −12％ resist, self +6％ spell power 8s.$(br2)$(li)$(l)Star Insight$() (holy·ender·eldritch)$(br)target glows, −10％ resist 8s."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Group rules II",
+      "text": "$(li)$(l)Star Burn$() (blood·nature·evocation)$(br)+30％ Glintstone spell damage.$(br2)$(li)$(l)Star Resonance$() (geo·abyssal·technomancy·wind·sound·arcane)$(br)self +8％ power, target −8％ resist 10s."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Signature",
+      "text": "$(li)$(l)Void Refraction$() (ender) cancel the next damage you take, reflect 30％ to a random nearby hostile.$(br2)$(li)$(l)Abyssal Echo$() (abyss) cancel the next damage you take, transfer 30％ to that target.$(br2)$(li)$(l)Star Eclipse$() (Gluttony) feed, target −8％ resist.$(br2)$(l)Notes$()$(br)Duration scales with Reaction Mastery; reactions share the Reaction Cooldown."
+    }
+  ]
+}

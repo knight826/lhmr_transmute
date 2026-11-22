@@ -1,0 +1,10 @@
+build/
+dist/
+*.class
+*.jar
+!gradle/wrapper/*.jar
+.idea/
+*.iml
+build_log*.txt
+javac_err.txt
+.DS_Store

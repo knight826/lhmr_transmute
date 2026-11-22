@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.lhmr.transmute.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "GemToolMixin",
+    "PodiumTierMixin",
+    "SpellReactionTextMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

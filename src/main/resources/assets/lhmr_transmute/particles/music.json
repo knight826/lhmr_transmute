@@ -1,0 +1,12 @@
+{
+  "textures": [
+    "lhmr_transmute:music_treble_clef",
+    "lhmr_transmute:music_quarter_note",
+    "lhmr_transmute:music_eighth_note",
+    "lhmr_transmute:music_eighth_beamed_pair",
+    "lhmr_transmute:music_half_note",
+    "lhmr_transmute:music_sixteenth_note",
+    "lhmr_transmute:music_whole_note",
+    "lhmr_transmute:music_natural"
+  ]
+}
