@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "lhmiracleroad:holy_gem",
+    "lhmiracleroad:soul_gem",
+    "irons_spellbooks:blood_vial",
+    "minecraft:echo_shard",
+    "cataclysm:crystallized_coral"
+  ]
+}

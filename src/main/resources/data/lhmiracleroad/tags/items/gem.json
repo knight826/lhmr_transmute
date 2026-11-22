@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:blaze_rod",
+    "irons_spellbooks:frozen_bone",
+    "irons_spellbooks:lightning_bottle",
+    "irons_spellbooks:blood_vial",
+    "alexscaves:pearl",
+    "mowziesmobs:bluff_rod",
+    "irons_spellbooks:divine_pearl",
+    "minecraft:poisonous_potato",
+    "minecraft:emerald",
+    "minecraft:feather",
+    "minecraft:ender_pearl",
+    "minecraft:redstone",
+    "minecraft:echo_shard",
+    "cataclysm:crystallized_coral",
+    "#tunes_n_tomes:melody_focus",
+    "farmers_spell:foodgeist_seasoning",
+    "#iss_elden_ring:glintstone_focus"
+  ]
+}

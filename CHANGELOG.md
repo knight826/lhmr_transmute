@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.3
+
+- **修复：质变石放不进强化台**。3.1.0 清理 lhmr 2.0 失效文件时，误删了 `data/lhmiracleroad/tags/items/` 下的两个标签文件：
+  - `gem.json`（把 17 个学派标志物并入 `#lhmiracleroad:gem`）—— 缺失后宝石槽的 `#gem` 判定不通过，标志物根本无法放入
+  - `advanced_gem.json`（3 档流派 → 需远古重锤）—— 缺失后 3 档学派的锤子需求失效
+  两个文件已恢复，并保持 `replace: false`（只追加、不覆盖 lhmr 原版内容）
+
 ## 3.2.2
 
 - 新增配置 `reactions.short_reaction_text`（默认 `false`）：关闭时使用 Spell Reaction 原本的提示文本，开启后使用本模组的「反应名：效果」短文本
