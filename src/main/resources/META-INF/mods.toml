@@ -4,7 +4,7 @@ license="GPL-3.0"
 
 [[mods]]
 modId="lhmr_transmute"
-version="3.2.3"
+version="3.2.4"
 displayName="Lhmr 武器法术质变（v3.2.0：十八流派 · 饕魔/辉石反应）"
 logoFile="logo.png"
 authors="knight826, dsh"
@@ -46,7 +46,7 @@ config="lhmr_transmute.mixins.json"
 [[dependencies.lhmr_transmute]]
     modId="lhmiracleroad"
     mandatory=true
-    versionRange="[1.9,)"
+    versionRange="[2.0,)"
     ordering="AFTER"
     side="BOTH"
 

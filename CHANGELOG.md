@@ -2,6 +2,22 @@
 
 > 每个版本先中文、后英文。 / Each version lists Chinese first, then English.
 
+## 3.2.4
+
+**中文**
+
+- 收紧 Lhmr 的依赖版本区间：`[1.9,)` → **`[2.0,)`**
+  - 本模组已按 Lhmr 2.0 的职业/属性结构适配（配置目录 + 8 能力模型），在 1.9.x 上运行会出现「加点不生效、面板缺行」这类静默故障
+  - 现在版本不符会在启动时直接报依赖不满足，而不是进游戏才发现
+- 其余无改动（与 3.2.3 相比仅 `mods.toml` 与 `MANIFEST.MF` 变化）
+
+**English**
+
+- Tightened the Lhmr dependency range: `[1.9,)` → **`[2.0,)`**
+  - The mod is adapted to Lhmr 2.0's config-based occupation/attribute layout; on 1.9.x it fails silently (points not applied, missing panel rows)
+  - A version mismatch is now reported at startup instead of being discovered in-game
+- Nothing else changed (only `mods.toml` and `MANIFEST.MF` differ from 3.2.3)
+
 ## 3.2.3
 
 **中文**
