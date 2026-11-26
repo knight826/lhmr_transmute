@@ -42,6 +42,29 @@ public final class ReactionText {
             "arcane", "明晰",
             "wind", "扩散");
 
+    private static final java.util.Set<String> MISSING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Spell Reaction 1.1.1 起「同一对、方向不同则效果不同」的 9 对短句。键 = 已附着>命中。 */
+    private static final Map<String, String> DIRECTIONAL = Map.ofEntries(
+            Map.entry("ice>lightning", "9×9 冰霜伤害并附加易碎"),
+            Map.entry("lightning>ice", "9×9 冰霜伤害并降低移速"),
+            Map.entry("holy>lightning", "5×5 造成 50％ 雷霆伤害"),
+            Map.entry("lightning>holy", "5×5 造成 30％ 雷霆伤害"),
+            Map.entry("blood>lightning", "15×15 同类型猩红伤害"),
+            Map.entry("lightning>blood", "11×11 同类型猩红伤害"),
+            Map.entry("ice>blood", "减速并降低生命恢复 40％"),
+            Map.entry("blood>ice", "减速并降低生命恢复 60％"),
+            Map.entry("holy>blood", "回复 5％ 伤害等量生命"),
+            Map.entry("blood>holy", "回复 4％ 伤害等量生命"),
+            Map.entry("ice>evocation", "减速并获得 15％ 冷却缩减"),
+            Map.entry("evocation>ice", "减速并获得 10％ 冷却缩减"),
+            Map.entry("fire>eldritch", "伤害提升，炽焰法强 +10％"),
+            Map.entry("eldritch>fire", "伤害提升，炽焰法强 +5％"),
+            Map.entry("blood>nature", "范围猩红持续伤害"),
+            Map.entry("nature>blood", "2 倍自然伤害并波及周围"),
+            Map.entry("ender>nature", "降低护甲并施加虚弱"),
+            Map.entry("nature>ender", "额外 150％ 自然伤害并施加腐败"));
+
     private static final Map<String, String> SHORT = Map.ofEntries(
             Map.entry("融化", "本次伤害提升"),
             Map.entry("光灼", "伤害提升，打亡灵更痛"),
@@ -86,6 +109,7 @@ public final class ReactionText {
             Map.entry("生息", "回复法力并提升法力回复"),
             Map.entry("织邪", "冷却、吟唱、回蓝与唤魔强度提升"),
             Map.entry("绽放", "范围自然伤害"),
+            Map.entry("怒放", "2 倍自然伤害并波及周围"),
             Map.entry("衰弱", "破甲、虚弱、枯萎"),
             Map.entry("幽泉", "目标法术抗性下降并提升源流法术强度"),
             Map.entry("结晶", "获得伤害数额的护盾，可叠加"),
@@ -126,8 +150,18 @@ public final class ReactionText {
         if (name == null) {
             return null;
         }
-        String clause = SHORT.get(name);
-        return clause == null ? null : name + "：" + clause;
+        String dir = PATHS[attachedId] + ">" + PATHS[incomingId];
+        String clause = DIRECTIONAL.get(dir);
+        if (clause == null) {
+            clause = SHORT.get(name);
+        }
+        if (clause == null) {
+            if (MISSING.add(name)) {
+                LOGGER.warn("[lhmr_transmute] 短文本缺少词条：{}（{}），本条沿用 Spell Reaction 原文", name, dir);
+            }
+            return null;
+        }
+        return name + "：" + clause;
     }
 
     /** 翻译 key 取字符串；没翻译（返回 key 本身）时给 null。 */

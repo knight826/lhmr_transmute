@@ -1,5 +1,5 @@
 {
-  "name": "饕魔",
+  "name": "patchouli.spell_reaction.entry.special.gluttony.name",
   "icon": "farmers_spell:foodgeist_seasoning",
   "category": "spell_reaction:chapter_12_special",
   "sortnum": 7,
@@ -7,23 +7,23 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "触发方式",
-      "text": "$(l)什么时候触发$()$(br)目标身上有其它派系附着时，用饕魔质变武器命中；或目标已被饕魔附着时，被其它派系命中。$(br2)$(l)分组$()$(br)同组共用一条规则，共 7 条，分三页列出。"
+      "title": "patchouli.spell_reaction.entry.special.gluttony.p0.title",
+      "text": "patchouli.spell_reaction.entry.special.gluttony.p0.text"
     },
     {
       "type": "patchouli:text",
-      "title": "组规则 · 一",
-      "text": "$(li)$(l)饕食元素$()（炽焰·冰霜·雷霆·源流）$(br)回 4 饥饿、2 饱和，攻击 +8％，6 秒。$(br2)$(li)$(l)饕食神性$()（神圣·末影·邪术）$(br)目标法术抗性 −10％，自身再生 5 秒。"
+      "title": "patchouli.spell_reaction.entry.special.gluttony.p1.title",
+      "text": "patchouli.spell_reaction.entry.special.gluttony.p1.text"
     },
     {
       "type": "patchouli:text",
-      "title": "组规则 · 二",
-      "text": "$(li)$(l)饕食血肉$()（猩红·自然·唤魔）$(br)回复自身最大生命 15％。$(br2)$(li)$(l)饕食秘法$()（岩土·深渊·械术·疾风·律灵·奥术）$(br)下次反应冷却 −25％，目标移速 −10％。"
+      "title": "patchouli.spell_reaction.entry.special.gluttony.p2.title",
+      "text": "patchouli.spell_reaction.entry.special.gluttony.p2.text"
     },
     {
       "type": "patchouli:text",
-      "title": "专属与说明",
-      "text": "$(li)$(l)圣筵$()（神圣）法抗 −10％、再生、+2 颗黄心。$(br2)$(li)$(l)狂宴$()（猩红）吸取本次伤害 15％ 回血，攻击 +10％，8 秒。$(br2)$(li)$(l)星蚀$()（辉石）回饱食与饱和，目标法抗 −8％。$(br2)$(l)说明$()$(br)时长受「法术反应精通」放大，同目标两次反应受「法术反应冷却」限制。"
+      "title": "patchouli.spell_reaction.entry.special.gluttony.p3.title",
+      "text": "patchouli.spell_reaction.entry.special.gluttony.p3.text"
     }
   ]
 }

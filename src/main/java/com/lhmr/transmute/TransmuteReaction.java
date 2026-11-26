@@ -110,6 +110,23 @@ public final class TransmuteReaction {
     }
 
     /** 一条反应的结果：名字 + 一句效果（提示格式「名字：效果」）。 */
+
+    /** 长文本（配置关闭「短文本」时使用）：带数值的完整效果说明。 */
+    private static final java.util.Map<String, String> LONG = java.util.Map.ofEntries(
+            java.util.Map.entry("饕食元素", "回复 4 饥饿、2 饱和，自身攻击提升 8%，持续 6 秒"),
+            java.util.Map.entry("饕食神性", "目标法术抗性降低 10%，自身获得再生，持续 8 秒"),
+            java.util.Map.entry("饕食血肉", "立即回复自身最大生命值的 15%"),
+            java.util.Map.entry("饕食秘法", "下一次反应冷却缩短 25%，目标移动速度降低 10%"),
+            java.util.Map.entry("圣筵", "目标法术抗性降低 10%，自身获得再生与 2 颗黄心"),
+            java.util.Map.entry("狂宴", "吸取本次伤害的 15% 回复生命，自身攻击提升 10%，持续 8 秒"),
+            java.util.Map.entry("星辉折射", "目标法术抗性降低 12%，自身法术强度提升 6%，持续 8 秒"),
+            java.util.Map.entry("星辉洞见", "目标发光且法术抗性降低 10%，持续 8 秒"),
+            java.util.Map.entry("星辉灼烧", "追加一段相当于本次伤害 30% 的辉石法术伤害"),
+            java.util.Map.entry("星辉共鸣", "自身法术强度提升 8%，目标法术抗性降低 8%，持续 10 秒"),
+            java.util.Map.entry("虚空折射", "取消下一次受到的伤害，并将其 30% 折射给附近随机一名敌对生物"),
+            java.util.Map.entry("深渊回响", "取消下一次受到的伤害，并将其 30% 转移给该目标"),
+            java.util.Map.entry("星蚀", "回复饱食度与饱和度，目标法术抗性降低 8%"));
+
     private record Result(String name, String text) {
     }
 
@@ -330,7 +347,10 @@ public final class TransmuteReaction {
     private static void announce(Player attacker, boolean gluttony, Result result) {
         try {
             String color = gluttony ? "§6" : "§b";
-            attacker.m_5661_(Component.m_237113_(color + result.name() + "§f：" + result.text()), true);
+            String body = com.lhmr.transmute.config.TransmuteConfig.shortText()
+                    ? result.text()
+                    : LONG.getOrDefault(result.name(), result.text());
+            attacker.m_5661_(Component.m_237113_(color + result.name() + "§f：" + body), true);
         } catch (Throwable ignored) {
             // 提示失败不影响反应本体
         }

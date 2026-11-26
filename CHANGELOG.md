@@ -5,12 +5,28 @@
 ## 3.2.5 — 2026-11-26
 
 **中文**
-- 适配 Spell Reaction 1.1.1 的手册重构：官方把帕秋莉条目统一放到 `en_us` 目录并用语言键本地化，我们原先放在 `zh_cn/` 的三个页面（饕魔 / 辉石 / 配置说明）随之迁到 `en_us/`，否则中文客户端会因 zh_cn 目录不完整而丢掉整本手册。
-- 构建脚本的依赖 jar 指向更新：Lhmr 2.2、Spell Reaction 1.1.1。
+
+- **适配 Spell Reaction 1.1.1 的手册重构**：官方把帕秋莉条目统一收到 `en_us` 目录、正文改用语言键本地化。我们原先放在 `zh_cn/` 的三个页面（饕魔 / 辉石 / 配置说明）随之迁到 `en_us/` —— 否则中文客户端会因为 zh_cn 目录只有我们三个文件、缺分类与其它条目，判定「有中文版」而丢掉整本手册。
+- **手册页面重写为中英双语**：条目名与正文改成语言键（`patchouli.spell_reaction.entry.special.<学派>.pN.title/.text`），中文写在 `assets/lhmr_transmute/lang/zh_cn.json`，英文写在 `en_us.json`；同一份文件两种语言各自取词。饕魔 4 页、辉石 4 页、配置 2 页。
+- **修复手册显示 `[ERROR]` 与文字挤在一起**：样式宏开闭错配（`$(o)` 配 `$(/l)`）、以及 `$(li)` 没包在 `$(list)` 里导致整页报错；现在统一用 `$(l)…$()` 成对闭合，列表改成 `· ` 前缀 + `$(br2)` 分段。
+- **修复「短文本」开关在 1.1.1 下失效**：原实现是在 `SRUtil.matchReaction` 的 HEAD 处取消原方法，而 1.1.1 把「判定」和「播报」写在同一方法里，注入一旦不落地就静默失效。改为注入 `RETURN`：先看返回值是否为 true，再按配置补播一条短文本（动作栏后写覆盖先写，只依赖方法存在）。
+- **短文本补上「方向差异」**：1.1.1 有 9 对配对的**效果随方向不同**（冰×雷、圣×雷、血×雷、冰×血、圣×血、冰×唤魔、火×邪术、血×自然、末影×自然）。短句表现在按「已附着 → 命中」分别给词条，同一反应名在两个方向播报不同内容；另补新反应名「怒放」。
+- **去掉笼统兜底**：短文本不再输出「效果已触发」这类句子。查不到词条时**不播**（沿用 Spell Reaction 原文），并只打一次警告日志方便补齐。
+- **饕魔 / 辉石自建反应也分长短**：13 条规则各配长句（带数值）与短句（只讲机制），跟随同一开关。
+- **配置界面补全悬浮说明**：四个配置项各自带说明（此前「质变石分级」「饕魔辉石反应」的说明被挂到了分类标题上）。
+- 兼容性复查：Lhmr 2.2 / Spell Reaction 1.1.1 / ISS Elden Ring 1.2.2 下，`GemTool.getGemType`、`AttributeGem` 两个方法、`WeaponPodiumMenu` 的错误与槽位逻辑、四个物品标签、8 个能力槽、SR 的 `matchReaction` 等 API 全部未变，**无需改配置、无需迁移数据**。
 
 **English**
-- Adapted to Spell Reaction 1.1.1's Patchouli restructuring: upstream now ships entries only under `en_us` and localizes via language keys. Our three pages (Gluttony / Glintstone / config) moved from `zh_cn/` to `en_us/`, otherwise Chinese clients would lose the whole guide because the zh_cn tree would be incomplete.
-- Build script now points at Lhmr 2.2 and Spell Reaction 1.1.1.
+
+- **Adapted to Spell Reaction 1.1.1's Patchouli restructuring**: upstream now ships guide entries only under `en_us` and localizes them with language keys. Our three pages (Gluttony / Glintstone / config) moved from `zh_cn/` to `en_us/` — otherwise Chinese clients would see an incomplete zh_cn tree and drop the entire guide book.
+- **Guide pages rewritten as bilingual**: entry names and bodies are now language keys (`patchouli.spell_reaction.entry.special.<school>.pN.title/.text`), with Chinese in `assets/lhmr_transmute/lang/zh_cn.json` and English in `en_us.json`. Gluttony 4 pages, Glintstone 4 pages, config 2 pages.
+- **Fixed `[ERROR]` and cramped text in the guide**: mismatched style macros (`$(o)` closed by `$(/l)`) and `$(li)` used outside `$(list)` broke whole pages. Now every style macro is paired as `$(l)…$()`, and lists use a `· ` prefix with `$(br2)` spacing.
+- **Fixed the "short text" toggle not working on 1.1.1**: the old build cancelled `SRUtil.matchReaction` at HEAD, but 1.1.1 merged detection and announcement into the same method, so a failed injection meant silent no-op. Now the injection sits at `RETURN`: check whether the original returned true, then emit one short line per the config (action bar is last-write-wins, so this single line is what the player sees).
+- **Short text now covers the 9 direction-dependent pairs**: ice×lightning, holy×lightning, blood×lightning, ice×blood, holy×blood, ice×evocation, fire×eldritch, blood×nature, ender×nature. Clauses are keyed by `attached → incoming`, so the same reaction name announces different content per direction. Added the new reaction name "怒放 / Wildbloom".
+- **Removed the vague fallback**: short text no longer prints anything like "effect triggered". When no clause exists it stays silent (Spell Reaction's original line remains) and logs a one-time warning.
+- **Gluttony / Glintstone custom reactions now have long and short variants**: all 13 rules have a numeric long form and a mechanism-only short form, both driven by the same toggle.
+- **Config screen: all four options now carry their own tooltip** (previously the "gem tiers" and "gluttony/glintstone" descriptions were attached to the category headers).
+- Compatibility audit: on Lhmr 2.2 / Spell Reaction 1.1.1 / ISS Elden Ring 1.2.2, `GemTool.getGemType`, both `AttributeGem` methods, `WeaponPodiumMenu`'s error and slot logic, all four item tags, the 8 ability slots and SR's `matchReaction` are unchanged — no config migration needed.
 
 ## 3.2.4
 
