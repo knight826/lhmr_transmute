@@ -2,6 +2,16 @@
 
 > 每个版本先中文、后英文。 / Each version lists Chinese first, then English.
 
+## 3.2.5 — 2026-11-26
+
+**中文**
+- 适配 Spell Reaction 1.1.1 的手册重构：官方把帕秋莉条目统一放到 `en_us` 目录并用语言键本地化，我们原先放在 `zh_cn/` 的三个页面（饕魔 / 辉石 / 配置说明）随之迁到 `en_us/`，否则中文客户端会因 zh_cn 目录不完整而丢掉整本手册。
+- 构建脚本的依赖 jar 指向更新：Lhmr 2.2、Spell Reaction 1.1.1。
+
+**English**
+- Adapted to Spell Reaction 1.1.1's Patchouli restructuring: upstream now ships entries only under `en_us` and localizes via language keys. Our three pages (Gluttony / Glintstone / config) moved from `zh_cn/` to `en_us/`, otherwise Chinese clients would lose the whole guide because the zh_cn tree would be incomplete.
+- Build script now points at Lhmr 2.2 and Spell Reaction 1.1.1.
+
 ## 3.2.4
 
 **中文**
