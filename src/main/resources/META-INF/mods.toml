@@ -5,8 +5,10 @@ license="GPL-3.0"
 [[mods]]
 modId="lhmr_transmute"
 version="3.2.6"
-displayName="Lhmr 武器法术质变（v3.2.0：十八流派 · 饕魔/辉石反应）"
+displayName="Lhmr 武器法术质变（17 流派 · 弓弩/法杖/盔甲质变）"
 logoFile="logo.png"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/lhmr-transmute"
+issueTrackerURL="https://github.com/knight826/lhmr_transmute/issues"
 authors="knight826, dsh"
 credits="致敬与致谢：lhmiracleroad 作者 lhkongyu（GPL-3.0）；Spell Reaction 作者 Inolia Zaicek；Iron's Spells & Spellbooks 及其附属学派作者；ISS Elden Ring 及其粒子库作者 shuimo0413（GitHub）。"
 description='''
@@ -24,6 +26,10 @@ B 批五个附属学派：源流（珍珠）、岩土（泥峭棒）、深渊（
 
 C/D 批：奥术（奥术烬）、律灵（音符标志物）、饕餮（食灵百味瓶）、
 星辉（辉石标志物）；后两者带自建附着与泛用反应。
+
+3.2.6 起弓弩、法杖、盔甲也能质变：弓弩 −10% 远程攻击力并在命中时追加 5 点属性伤害，
+法杖把物理攻击压到 1 并给 +5% 该学派法术强度，盔甲给 +5% 该学派法术强度与 +5% 通用法术抗性；
+数值都随强化等级成长（+10 时翻倍）。质变武器带学派颜色描边，质变弓射出的箭带同色拖尾。
 '''
 
 [[mixins]]
