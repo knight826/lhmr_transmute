@@ -73,6 +73,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 产物在 `dist\lhmr_transmute-*.jar`。前置：JDK 17、Python 3（用于 `pack_jar.py` 打包），以及 `mods/` 里已装好上表的必需模组（`build.ps1` 会用通配符自动找它们的 jar）。
 
+其它参数：`-OutDir` 换输出目录、`-OutName` 换文件名、`-JavaHome` / `-Python` 指定工具链。注意微软商店那个 `python.exe` 占位符不能用（退出码 9009），脚本会自动跳过并去找真正的 Python。
+
 ## 许可与致谢
 
 - 本模组以 **GPL-3.0** 发布，全文见 `LICENSE`；第三方组件与致谢见 `THIRD_PARTY_NOTICES.md`。
