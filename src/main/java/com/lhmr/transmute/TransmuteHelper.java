@@ -20,7 +20,40 @@ public final class TransmuteHelper {
 
     private static final Map<String, Boolean> DAMAGE_TYPE_CACHE = new ConcurrentHashMap<>();
 
+    /** lhmr 自己的法杖表（配置里可增删）。 */
+    private static final TagKey<Item> LHMR_MAGIC_STAFF =
+            TagKey.m_203882_(Registries.f_256913_, new ResourceLocation("lhmiracleroad", "magic_staff"));
+
+    /** ISS 的法杖标签，附属 mod 一般会把自家法杖并进来。 */
+    private static final TagKey<Item> ISS_STAFF =
+            TagKey.m_203882_(Registries.f_256913_, new ResourceLocation("irons_spellbooks", "staff"));
+
     private TransmuteHelper() {
+    }
+
+    /**
+     * 是否法杖。
+     *
+     * <p>lhmr 只认 {@code config/lhmiracleroad/strengthen/weapon_types.json} 里的
+     * {@code magic_staff} 列表（默认 6 把 ISS 法杖），别的 mod 的法杖进不了强化台。
+     * 这里放宽成四选一：lhmr 的 {@code #magic_staff} 标签、ISS 的 {@code #staff} 标签、
+     * ISS 的 {@code StaffItem}（traveloptics / 艾尔登法环等继承它），
+     * 以及 ISS 的 {@code CastingItem}（farmers_spell 的鸢味长叉 / 樱木长勺直接继承它，不是 StaffItem）。</p>
+     */
+    public static boolean isStaff(ItemStack stack) {
+        if (stack == null || stack.m_41619_()) {
+            return false;
+        }
+        if (stack.m_204117_(LHMR_MAGIC_STAFF) || stack.m_204117_(ISS_STAFF)) {
+            return true;
+        }
+        try {
+            var item = stack.m_41720_();
+            return item instanceof io.redspace.ironsspellbooks.item.weapons.StaffItem
+                    || item instanceof io.redspace.ironsspellbooks.item.CastingItem;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     /** 读取 lh_gem.type，没有则返回空串（与 lhmr 自己的读法一致）。 */

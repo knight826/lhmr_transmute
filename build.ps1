@@ -16,13 +16,13 @@ $Mixin   = Join-Path $Lib 'org\spongepowered\mixin\0.8.5\mixin-0.8.5.jar'
 $Dfu     = Join-Path $Lib 'com\mojang\datafixerupper\8.0.16\datafixerupper-8.0.16.jar'
 $Guava   = Join-Path $Lib 'com\google\guava\guava\33.3.1-jre\guava-33.3.1-jre.jar'
 $Slf4j   = Join-Path $Lib 'org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0.9.jar'
-$LhmrJar = 'G:\mc\.minecraft\versions\EF1.20.1\mods\lhmiracleroad-forge-1.20.1-2.0.jar'
+$LhmrJar = 'G:\mc\.minecraft\versions\EF1.20.1\mods\lhmiracleroad-forge-1.20.1-2.4.jar'
 $IssJar  = 'G:\mc\.minecraft\versions\EF1.20.1\mods\irons_spellbooks-1.20.1-3.16.4.jar'
 $CataJar = 'G:\mc\.minecraft\versions\EF1.20.1\mods\L_Enders_Cataclysm-3.31.jar'
 $TravJar = 'G:\mc\.minecraft\versions\EF1.20.1\mods\traveloptics-7.2.0-1.20.1.jar'
 $WindJar = 'G:\mc\.minecraft\versions\EF1.20.1\mods\wind_spellbooks-1.20.1-1.0.3.jar'
 $GeoJar  = 'G:\mc\.minecraft\versions\EF1.20.1\mods\gtbcs_geomancy_plus-2.0.0-1.20.1.jar'
-$SrJar   = 'G:\mc\.minecraft\versions\EF1.20.1\mods\spell_reaction-1.0.9.jar'
+$SrJar   = 'G:\mc\.minecraft\versions\EF1.20.1\mods\spell_reaction-1.1.1.jar'
 $Joml    = Join-Path $Lib 'org\joml\joml\1.10.5\joml-1.10.5.jar'
 $NightCore = Join-Path $Lib 'com\electronwill\night-config\core\3.6.4\core-3.6.4.jar'
 $NightToml = Join-Path $Lib 'com\electronwill\night-config\toml\3.6.4\toml-3.6.4.jar'
@@ -33,7 +33,7 @@ $Python   = 'C:\Users\苏衍\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\
 
 $Classes = Join-Path $Root 'build\classes'
 $OutDir  = Join-Path $Root '..\02_成品'
-$OutJar  = Join-Path $OutDir 'lhmr_transmute-3.2.2-schools.jar'
+$OutJar  = Join-Path $OutDir 'lhmr_transmute-3.2.6-schools.jar'
 
 if (Test-Path $Classes) { Remove-Item $Classes -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $Classes | Out-Null

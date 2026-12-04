@@ -28,9 +28,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "com.inolia_zaicek.spell_reaction.util.SRUtil")
 public abstract class SpellReactionTextMixin {
 
+    private static final java.util.Set<String> ONCE = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final org.slf4j.Logger LOGGER = org.slf4j.LoggerFactory.getLogger("lhmr_transmute");
+
     @Inject(method = "matchReaction", at = @At("RETURN"), require = 0)
     private static void lhmr$shortText(LivingHurtEvent event, TagKey<DamageType> a, TagKey<DamageType> b,
                                        CallbackInfoReturnable<Boolean> cir) {
+        if (ONCE.add("probe")) {
+            LOGGER.info("[lhmr_transmute] 短文本注入生效：matchReaction 返回值={}，配置={}",
+                    cir.getReturnValue(), com.lhmr.transmute.config.TransmuteConfig.shortText());
+        }
         if (!Boolean.TRUE.equals(cir.getReturnValue())) {
             return; // 原方法判定为「没触发反应」，不用管
         }

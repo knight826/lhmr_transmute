@@ -21,7 +21,7 @@ manifest = (
     "Manifest-Version: 1.0\r\n"
     "Specification-Title: lhmr_transmute\r\n"
     "Implementation-Title: lhmr_transmute\r\n"
-    "Implementation-Version: 3.2.4\r\n"
+    "Implementation-Version: 3.2.6\r\n"
     "MixinConfigs: lhmr_transmute.mixins.json\r\n"
     "\r\n"
 ).encode("utf-8")

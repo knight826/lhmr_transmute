@@ -59,6 +59,8 @@ public final class LhmrTransmute {
         // 改为在构造期显式挂载，行为确定。
         modBus.addListener(com.lhmr.transmute.client.ClientParticles::onRegisterParticleProviders);
         LOGGER.info("[lhmr_transmute] 客户端粒子注册入口已挂载（music / nebula）");
+        // 描边颜色 / 弹射物拖尾：调用 lhmr 的 GemVisualRegistry（反射，老版本没有该类时自动跳过）
+        modBus.addListener(TransmuteVisuals::onCommonSetup);
 
         // 以下都是游戏总线上的运行时事件
         MinecraftForge.EVENT_BUS.register(TransmuteHandler.class);

@@ -120,6 +120,9 @@ public final class ReactionText {
             Map.entry("扩散", "范围扩散伤害并降低抗性"));
 
     /** 每种提示只记一次日志，方便对照「提示名 / 实际效果」。 */
+    /** 下一 tick 才播：SR 的提示在同一 tick 里更晚发出，立即播会被它覆盖。 */
+    private static final java.util.ArrayDeque<Runnable> PENDING = new java.util.ArrayDeque<>();
+
     private static final Set<String> LOGGED = ConcurrentHashMap.newKeySet();
 
     private static final org.slf4j.Logger LOGGER = org.slf4j.LoggerFactory.getLogger("lhmr_transmute");
@@ -141,15 +144,7 @@ public final class ReactionText {
             return null;
         }
         // 名字走 spell_reaction 的规范方向（元素编号小在前），与它原版的效果同源。
-        String name = null;
-        if (name == null) {
-            int lo = Math.min(attachedId, incomingId);
-            int hi = Math.max(attachedId, incomingId);
-            name = translated("spell_reaction." + PATHS[lo] + ".and." + PATHS[hi] + ".name");
-        }
-        if (name == null) {
-            return null;
-        }
+        String name = ReactionNames.name(PATHS[attachedId], PATHS[incomingId]);
         String dir = PATHS[attachedId] + ">" + PATHS[incomingId];
         String clause = DIRECTIONAL.get(dir);
         if (clause == null) {
@@ -181,10 +176,20 @@ public final class ReactionText {
             return false;
         }
         if (LOGGED.add(text)) {
-            LOGGER.info("[lhmr_transmute] 反应提示：{}（附着 {} → 命中 {}）",
-                    text, PATHS[idA], PATHS[idB]);
+            LOGGER.info("[lhmr_transmute] 反应提示（下一 tick 播）：{}", text);
         }
-        player.m_5661_(Component.m_237113_(text), true);
+        PENDING.add(() -> player.m_5661_(Component.m_237113_(text), true));
         return true;
+    }
+
+    /** 每个 server tick 调用一次，把上一 tick 入队的短句真正播出去。 */
+    public static void flush() {
+        Runnable r;
+        while ((r = PENDING.poll()) != null) {
+            try {
+                r.run();
+            } catch (Throwable ignored) {
+            }
+        }
     }
 }

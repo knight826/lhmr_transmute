@@ -74,7 +74,10 @@
   "patchouli.spell_reaction.entry.special.glintstone.p3.text": "· $(l)虚空折射$()（末影）取消下一次受到的伤害，并将其 30％ 折射给附近随机一名敌对生物。$(br2)· $(l)深渊回响$()（深渊）取消下一次受到的伤害，并将其 30％ 转移给该目标。$(br2)· $(l)星蚀$()（饕魔）回复饱食与饱和，目标法术抗性降低 8％。$(br2)$(l)说明$()$(br)时长受「法术反应精通」放大，同一目标的两次反应受「法术反应冷却」限制。",
   "patchouli.spell_reaction.entry.special.transmute_config.name": "配置与提示文本",
   "patchouli.spell_reaction.entry.special.transmute_config.p0.title": "开关一览",
-  "patchouli.spell_reaction.entry.special.transmute_config.p0.text": "$(l)四个开关$()$(br)配置文件在 config/lhmr_transmute-common.toml，也可以用 Configured 直接改。$(br2)· $(l)gems.use_gem_tiers$()$(br)  质变石是否用三档分配。关（默认）＝Lhmr 原版分级；开＝1 档铁重锤 / 2 档下界合金 / 3 档远古。$(br2)· $(l)reactions.enable_gluttony_glintstone$()$(br)  饕魔 / 辉石反应是否生效。关＝这两个派系完全不触发反应。$(br2)· $(l)reactions.simplified_gluttony_glintstone$()$(br)  关（默认）＝按分组细则；开＝只保留 2 条通用反应。$(br2)· $(l)reactions.short_reaction_text$()$(br)  关（默认）＝用 Spell Reaction 原本的长句；开＝「反应名：效果」的短文本。",
-  "patchouli.spell_reaction.entry.special.transmute_config.p1.title": "提示文本的两种风格",
-  "patchouli.spell_reaction.entry.special.transmute_config.p1.text": "$(l)关闭（默认）$()$(br)沿用 Spell Reaction 原文，带具体数值，例如：$(br)融化 —— 本次伤害提高$(br2)$(l)开启$()$(br)换成一行短句，例如：$(br)虚空折射：折射伤害给附近的敌对单位$(br2)短文本只改变播报文案，判定、效果、冷却与 NBT 都不变。$(br2)关闭时，泛用派系之间的显示名仍按原规则取元素编号较小的一方，可能与实际生效的派系不同。"
+  "patchouli.spell_reaction.entry.special.transmute_config.p0.text": "$(l)四个开关$()$(br)配置文件在 config/lhmr_transmute-common.toml，也可以用 Configured 直接改。$(br2)· $(l)gems.use_gem_tiers$()$(br)  质变石是否用三档分配。关（默认）＝Lhmr 原版分级；开＝1 档铁重锤 / 2 档下界合金 / 3 档远古。$(br2)· $(l)reactions.enable_gluttony_glintstone$()$(br)  饕魔 / 辉石反应是否生效。关＝这两个派系完全不触发反应。",
+  "patchouli.spell_reaction.entry.special.transmute_config.p1.text": "$(br2)· $(l)reactions.simplified_gluttony_glintstone$()$(br)  关（默认）＝按分组细则；开＝只保留 2 条通用反应。$(br2)· $(l)reactions.short_reaction_text$()$(br)  关（默认）＝用 Spell Reaction 原本的长句；开＝「反应名：效果」的短文本。",
+  "patchouli.spell_reaction.entry.special.transmute_config.p2.text": "$(l)关闭（默认）$()$(br)沿用 Spell Reaction 原文，带具体数值，例如：$(br)融化 —— 本次伤害提高$(br2)$(l)开启$()$(br)换成一行短句，例如：$(br)虚空折射：折射伤害给附近的敌对单位$(br2)短文本只改变播报文案，判定、效果、冷却与 NBT 都不变。",
+  "patchouli.spell_reaction.entry.special.transmute_config.p2.title": "提示文本的两种风格",
+  "patchouli.spell_reaction.entry.special.transmute_config.p1.title": "开关一览（续）",
+  "lhmr_transmute.podium.not_applicable": "此物品不适用这项质变"
 }

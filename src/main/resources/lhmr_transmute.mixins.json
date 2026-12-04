@@ -6,7 +6,11 @@
   "mixins": [
     "GemToolMixin",
     "PodiumTierMixin",
-    "SpellReactionTextMixin"
+    "SpellReactionTextMixin",
+    "ToolGateMixin"
+  ],
+  "client": [
+    "client.WeaponPodiumTextMixin"
   ],
   "injectors": {
     "defaultRequire": 1

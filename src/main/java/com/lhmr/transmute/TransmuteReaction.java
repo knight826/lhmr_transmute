@@ -657,6 +657,7 @@ public final class TransmuteReaction {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        com.lhmr.transmute.compat.ReactionText.flush();
         if (event.phase != TickEvent.Phase.END) {
             return;
         }

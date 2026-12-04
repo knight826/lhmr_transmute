@@ -2,6 +2,31 @@
 
 > 每个版本先中文、后英文。 / Each version lists Chinese first, then English.
 
+## 3.2.6 — 2026-12-04
+
+**中文**
+
+- **新增弓弩 / 法杖 / 盔甲三类质变**（此前只有近战武器）。数值按 `初始值 × (1 + 强化等级/10)` 随强化等级成长，+10 时为初始值两倍：
+  - 弓 / 弩 / 三叉戟：远程攻击力 −10%，命中附加 **5 → 10** 点该学派法术伤害；
+  - 法杖：物理攻击压到 1（最低 0.5），**+5% → +10%** 该学派法术强度；
+  - 盔甲：**+5% → +10%** 该学派法术强度、**+5% → +10%** 通用法术抗性（饕魔没有自己的抗性属性，全学派统一用 `spell_resist`）。
+- **质变石来源限制**：法杖与盔甲只接受本模组的 17 种质变石与砥石；放别家质变石时提示「此物品不适用这项质变」并拒绝产出。
+- **法杖识别扩展**：强化台原先只认 Lhmr 配置表里的法杖。现在同时识别 `#lhmiracleroad:magic_staff`、`#irons_spellbooks:staff`、`StaffItem` 子类与 `CastingItem` 子类，第三方法杖（如 farmers_spell 的鸢味长叉、樱木长勺）也能放进强化台并质变。
+- **新增武器描边与弹射物拖尾**：17 个学派的质变武器显示对应颜色描边，质变弓射出的箭拖同色粒子带（弩、三叉戟同理）。通过 Lhmr 2.4 的 `GemVisualRegistry` 注册，键沿用 `lh_gem.type`，旧存档已质变的物品无需重做。雷霆取 ISS 电系粒子的青蓝（#38B7FD），律灵 / 星辉用自带贴图粒子。
+- **修复**：四件质变盔甲的抗性与法强只有一件生效（修正 UUID 相同互相覆盖）；盔甲 tooltip 同时显示四条「穿在头/身/腿/脚上时」，现在只显示实际部位。
+- **兼容**：编译基线升到 Lhmr 2.4；描边/拖尾在旧版 Lhmr 上自动跳过，其余功能不受影响。`lhmiracleroad` 依赖区间仍为 `[2.0,)`。
+
+**English**
+
+- **Bows, staves and armor can now be transmuted** (previously melee only). Values scale as `base × (1 + level/10)`, doubling at +10:
+  - Bow / crossbow / trident: ranged attack −10%, hits deal **5 → 10** extra spell damage of the school;
+  - Staff: physical attack clamped to 1 (min 0.5), **+5% → +10%** spell power of the school;
+  - Armor: **+5% → +10%** spell power of the school and **+5% → +10%** generic spell resistance (Gluttony has no resistance attribute of its own, so every school uses `spell_resist`).
+- **Gem source restriction**: staves and armor only accept this mod's 17 gems plus the whetstone; other mods' gems show "Not applicable to this transmutation" and produce no result.
+- **Wider staff detection**: the podium now recognizes `#lhmiracleroad:magic_staff`, `#irons_spellbooks:staff`, `StaffItem` subclasses and `CastingItem` subclasses, so third-party staves (e.g. farmers_spell's Iris Fork and Cherry Spoon) are placeable and transmutable.
+- **New item outlines and projectile trails**: transmuted weapons of all 17 schools show a colored outline and transmuted bows leave matching particle trails. Registered through Lhmr 2.4's `GemVisualRegistry` under the existing `lh_gem.type`, so items transmuted before the update light up without redoing them. Lightning uses the cyan-blue sampled from Iron's Spellbooks' electric particles (#38B7FD); Sound and Glintstone use their own sprite particles.
+- **Fixes**: only one of four transmuted armor pieces had its resistance/spell power applied (identical modifier UUIDs overwrote each other); transmuted armor no longer lists all four "When on head/chest/legs/feet" tooltip lines.
+- **Compatibility**: build baseline moved to Lhmr 2.4; outlines/trails are skipped automatically on older Lhmr. The `lhmiracleroad` range stays `[2.0,)`.
 ## 3.2.5 — 2026-11-26
 
 **中文**
