@@ -2,6 +2,24 @@
 
 > 每个版本先中文、后英文。 / Each version lists Chinese first, then English.
 
+## 3.2.6-fix1 — 2026-12-16
+
+**中文**
+
+- **修复：手持质变物品施法会误触发法术反应。** 此前部分法术伤害（场地、云、弹射物、召唤物及附属 mod 法术）未被识别为法术，或施法伤害落入了近战/远程武器命中分支，导致本模组按手持物品的质变学派附着并触发「释放法术学派 + 手持质变学派」反应。
+- 法术伤害识别扩展为 `SpellDamageSource`、Spell Reaction 学派标签、`_magic` / `:magic` 伤害类型与常见法术模组命名空间，统一只按法术本身学派处理；手持分支收紧为真正的武器命中（近战 `player_attack` / 玩家投掷三叉戟，远程玩家射出的箭矢、三叉戟、烟花类投射物），法杖与盔甲不再被当作武器命中。
+- 普通近战 / 弓弩质变命中、附加学派伤害、附着与反应保持不变；对 `minecraft:magic` 的识别只用于本模组内部判定，不修改伤害类型或事件，TerraCurio / Lhmr 等模组的魔法伤害加成照常生效。
+- 适配 Spell Reaction 1.1.2（新增 `spell_element_map` 配置；本模组依赖的 API 未变，依赖区间仍为 `[1.0,)`）。构建脚本自动选取最新的 `spell_reaction-*.jar` / `lhmiracleroad-forge-*.jar`。
+- 无数据格式、配置项或存档迁移。
+
+**English**
+
+- **Fix: casting a spell while holding a transmuted item triggered false Spell Reactions.** Some spell damage (fields, clouds, projectiles, summons and addon spells) was not recognized as spell damage, or fell into the melee/ranged weapon-hit branch, causing this mod to attach and trigger reactions using the held item's transmutation school.
+- Spell damage detection now covers `SpellDamageSource`, Spell Reaction school tags, `_magic` / `:magic` damage types and known spell-mod namespaces, and is handled only by the cast spell's school. The held-item branch is limited to actual weapon hits (melee `player_attack` / player-thrown tridents; player-fired arrow, trident and firework projectiles); staves and armor are no longer treated as weapon hits.
+- Normal melee/bow transmute hits, bonus school damage, attachments and reactions are unchanged. Recognizing `minecraft:magic` is internal routing only and does not modify the damage type or event; magic damage bonuses from TerraCurio, Lhmr and other mods keep working.
+- Verified with Spell Reaction 1.1.2 (new `spell_element_map` config; the APIs this mod relies on are unchanged, dependency range stays `[1.0,)`). Build scripts select the latest `spell_reaction-*.jar` / `lhmiracleroad-forge-*.jar` automatically.
+- No data format, config key or save migration.
+
 ## 3.2.6 — 2026-12-04
 
 **中文**

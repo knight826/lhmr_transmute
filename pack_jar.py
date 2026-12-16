@@ -1,4 +1,4 @@
-﻿"""把编译产物 + 资源打成 mod jar。
+"""把编译产物 + 资源打成 mod jar。
 
 用法: python pack_jar.py <项目根> <class 目录> <输出 jar>
 """
@@ -21,7 +21,7 @@ manifest = (
     "Manifest-Version: 1.0\r\n"
     "Specification-Title: lhmr_transmute\r\n"
     "Implementation-Title: lhmr_transmute\r\n"
-    "Implementation-Version: 3.2.6\r\n"
+    "Implementation-Version: 3.2.6-fix1\r\n"
     "MixinConfigs: lhmr_transmute.mixins.json\r\n"
     "\r\n"
 ).encode("utf-8")

@@ -1,8 +1,10 @@
 package com.lhmr.transmute;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.inolia_zaicek.spell_reaction.util.SRUtil;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -10,6 +12,7 @@ import io.redspace.ironsspellbooks.api.spells.SchoolType;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 
+import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageSource;
@@ -17,7 +20,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TridentItem;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
@@ -45,6 +51,10 @@ public final class TransmuteCombat {
     /** 已经报过「找不到法术」的流派，避免刷屏。 */
     private static final Map<String, Boolean> MISSING_REPORTED = new ConcurrentHashMap<>();
 
+    /** 诊断用：每个伤害类型只记一次走法术分支还是被跳过的非武器伤害。 */
+    private static final Set<String> LOGGED_SPELL_TYPES = ConcurrentHashMap.newKeySet();
+    private static final Set<String> LOGGED_SKIPPED_TYPES = ConcurrentHashMap.newKeySet();
+
     private TransmuteCombat() {
     }
 
@@ -65,12 +75,14 @@ public final class TransmuteCombat {
 
         // 法术命中：让「饕餮 / 星辉」的附着也能被法术触发（不再限定质变武器）。
         // 我们自己追打的那一段不会走到这里（APPLYING 在上面已经挡住）。
-        if (source instanceof SpellDamageSource) {
-            if (!(source.m_7639_() instanceof Player caster)) {
-                return;
+        String spellSchool = spellSchoolOfDamage(source);
+        if (spellSchool != null || isSpellDamage(source)) {
+            String typeId = damageTypeId(source);
+            if (LOGGED_SPELL_TYPES.add(typeId + "|" + source.getClass().getSimpleName())) {
+                LhmrTransmute.LOGGER.info("[lhmr_transmute] 法术伤害 type={} class={} school={}",
+                        typeId, source.getClass().getSimpleName(), spellSchool);
             }
-            String spellSchool = schoolIdOfDamageType(source);
-            if (spellSchool != null) {
+            if (source.m_7639_() instanceof Player caster && spellSchool != null) {
                 TransmuteReaction.onHit(caster, target, spellSchool, event.getAmount());
             }
             return;
@@ -80,16 +92,31 @@ public final class TransmuteCombat {
             return;
         }
         ItemStack held = player.m_21205_();
+        TransmuteHandler.Kind kind = TransmuteHandler.kindOf(held);
+        if (kind != TransmuteHandler.Kind.MELEE && kind != TransmuteHandler.Kind.RANGED) {
+            return; // 法杖 / 盔甲即使挂在主手也不是武器命中
+        }
         TransmuteSchool school = TransmuteHelper.schoolOf(held);
         if (school == null) {
             return;
         }
 
-        // 只认本体近战与玩家射出的投掷物
+        // v3.2.6-fix1-test2：只认真正的武器命中。
+        // 旧写法把任何「玩家造成 / 玩家射出的投掷物」都当武器命中，结果施法产生的
+        // 场地/云/弹射物等未识别法术伤害会落到这里，用主手质变学派触发反应。
+        // 这里收紧为：
+        //   近战：direct==玩家 且伤害类型是 player_attack（或玩家投出的三叉戟）；
+        //   远程：玩家射出的 AbstractArrow（弓/弩）或 ThrownTrident。
         Entity direct = source.m_7640_();
-        boolean weaponHit = direct == player
-                || (direct instanceof Projectile projectile && projectile.m_19749_() == player);
+        boolean weaponHit = isWeaponHit(player, held, kind, direct, source);
         if (!weaponHit) {
+            String typeId = damageTypeId(source);
+            if ((direct == player || (direct instanceof Projectile projectile && projectile.m_19749_() == player))
+                    && LOGGED_SKIPPED_TYPES.add(typeId + "|" + source.getClass().getSimpleName())) {
+                LhmrTransmute.LOGGER.info("[lhmr_transmute] 跳过非武器伤害 type={} class={} direct={} held={}",
+                        typeId, source.getClass().getSimpleName(),
+                        direct == null ? "null" : direct.getClass().getSimpleName(), school.id());
+            }
             return;
         }
 
@@ -264,6 +291,109 @@ public final class TransmuteCombat {
             }
         } catch (Throwable ignored) {
             // 伤害类型注册表未就绪时忽略
+        }
+        return null;
+    }
+
+    /**
+     * 是否属于法术伤害。除了 ISS 的 {@link SpellDamageSource}，法术的场地/云/召唤物
+     * 伤害（如 {@code irons_spellbooks:fire_field}、{@code poison_cloud}）可能是普通
+     * {@link DamageSource}，这里用 SR 的伤害类型标签兜底识别，避免被误判成手持武器命中。
+     */
+    private static boolean isSpellDamage(DamageSource source) {
+        if (source instanceof SpellDamageSource) {
+            return true;
+        }
+        try {
+            if (SRUtil.getSpellTagFromSource(source) != null) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+            // SR 调用异常时仍继续按伤害类型 id 判断
+        }
+        try {
+            String id = damageTypeId(source);
+            if (id != null) {
+                if (id.endsWith("_magic") || id.endsWith(":magic")) {
+                    return true;
+                }
+                for (String ns : SPELL_NAMESPACES) {
+                    if (id.startsWith(ns)) {
+                        return true;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+            // 注册表未就绪时按普通伤害处理
+        }
+        return false;
+    }
+
+    /** 只把真正的武器命中交给手持物品分支。 */
+    private static boolean isWeaponHit(Player player, ItemStack held, TransmuteHandler.Kind kind,
+                                       Entity direct, DamageSource source) {
+        if (kind == TransmuteHandler.Kind.MELEE) {
+            if (direct == player) {
+                String id = damageTypeId(source);
+                return "minecraft:player_attack".equals(id);
+            }
+            return held.m_41720_() instanceof TridentItem
+                    && direct instanceof ThrownTrident trident
+                    && trident.m_19749_() == player;
+        }
+        if (kind == TransmuteHandler.Kind.RANGED) {
+            if (!(direct instanceof Projectile projectile) || projectile.m_19749_() != player) {
+                return false;
+            }
+            if (direct instanceof AbstractArrow) {
+                return true;
+            }
+            String id = damageTypeId(source);
+            // 部分 mod 的弓弩投射物不继承 AbstractArrow，但伤害类型仍是原版箭矢类
+            return "minecraft:arrow".equals(id) || "minecraft:trident".equals(id)
+                    || "minecraft:fireworks".equals(id);
+        }
+        return false;
+    }
+
+    private static String damageTypeId(DamageSource source) {
+        try {
+            var key = source.m_269150_().m_203543_().orElse(null);
+            return key == null ? "unknown" : key.m_135782_().toString();
+        } catch (Throwable ignored) {
+            return "unknown";
+        }
+    }
+
+    /** 已知会通过普通 DamageSource 结算场地/云/附属伤害的法术模组命名空间。 */
+    private static final String[] SPELL_NAMESPACES = {
+            "irons_spellbooks:",
+            "traveloptics:",
+            "farmers_spell:",
+            "gtbcs_geomancy_plus:",
+            "cataclysm_spellbooks:",
+            "wind_spellbooks:",
+            "apprenticecodex:",
+            "iss_elden_ring:",
+            "familiarslib:",
+            "ice_and_fire_spellbooks:",
+            "touhou_little_maid_spell:"
+    };
+
+    /** 先按我们的主伤害类型精确匹配，再按 SR 的学派标签路径匹配。 */
+    private static String spellSchoolOfDamage(DamageSource source) {
+        String exact = schoolIdOfDamageType(source);
+        if (exact != null) {
+            return exact;
+        }
+        try {
+            TagKey<DamageType> tag = SRUtil.getSpellTagFromSource(source);
+            if (tag != null) {
+                String path = tag.f_203868_().m_135815_();
+                return TransmuteSchool.byId(path) == null ? null : path;
+            }
+        } catch (Throwable ignored) {
+            // SR 尚未初始化时按普通伤害处理
         }
         return null;
     }

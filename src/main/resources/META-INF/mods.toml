@@ -4,7 +4,7 @@ license="GPL-3.0"
 
 [[mods]]
 modId="lhmr_transmute"
-version="3.2.6"
+version="3.2.6-fix1"
 displayName="Lhmr 武器法术质变（17 流派 · 弓弩/法杖/盔甲质变）"
 logoFile="logo.png"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/lhmr-transmute"
