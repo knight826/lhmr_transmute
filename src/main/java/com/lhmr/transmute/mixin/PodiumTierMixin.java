@@ -167,8 +167,9 @@ public abstract class PodiumTierMixin {
     private static int lhmr_transmute$strengthenTier(ItemStack gem) {
         return switch (lhmr_transmute$itemId(gem)) {
             case "lhmiracleroad:meteoric_iron_fragment" -> 1;
-            case "lhmiracleroad:meteoric_iron_big_fragment" -> 2;
-            case "lhmiracleroad:meteoric_iron_block", "lhmiracleroad:meteorite_disk" -> 3;
+            case "lhmiracleroad:meteoric_iron_big_fragment", "lhmiracleroad:meteoric_iron_gravel" -> 2;
+            case "lhmiracleroad:meteoric_iron_block", "lhmiracleroad:meteoric_iron_gem",
+                 "lhmiracleroad:meteorite_disk", "lhmiracleroad:meteorite_core" -> 3;
             default -> 0;
         };
     }
@@ -284,6 +285,31 @@ public abstract class PodiumTierMixin {
                     target = "Ldev/lhkongyu/lhmiracleroad/tool/LHMiracleRoadTool;itemIsWeaponsAll(Lnet/minecraft/world/item/ItemStack;)Z"))
     private boolean lhmr_transmute$allowStaffAndArmorMetamorphosis(ItemStack stack) {
         if (dev.lhkongyu.lhmiracleroad.tool.LHMiracleRoadTool.itemIsWeaponsAll(stack)) {
+            return true;
+        }
+        Container input = this.lhmr_transmute$input();
+        if (input == null) {
+            return false;
+        }
+        ItemStack gem = input.m_8020_(1);
+        if (!lhmr_transmute$isOurs(gem) && !lhmr_transmute$isWhetstone(gem)) {
+            return false;
+        }
+        return lhmr_transmute$isMagicStaff(stack) || lhmr_transmute$isArmor(stack);
+    }
+
+    /**
+     * lhmr 2.8（以及源码 2.7.1）把质变分支的对象判定换成
+     * {@code canInfuseWeapon}（排除法杖、仅近战/远程）。
+     * 旧的 {@code itemIsWeaponsAll} redirect 不再命中，这里补同语义的放行。
+     */
+    @Redirect(
+            method = "m_6640_",
+            require = 0,
+            at = @At(value = "INVOKE",
+                    target = "Ldev/lhkongyu/lhmiracleroad/tool/LHMiracleRoadTool;canInfuseWeapon(Lnet/minecraft/world/item/ItemStack;)Z"))
+    private boolean lhmr_transmute$allowStaffAndArmorMetamorphosisV28(ItemStack stack) {
+        if (dev.lhkongyu.lhmiracleroad.tool.LHMiracleRoadTool.canInfuseWeapon(stack)) {
             return true;
         }
         Container input = this.lhmr_transmute$input();

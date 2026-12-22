@@ -38,7 +38,7 @@
 
 | 类型 | 模组 |
 |---|---|
-| 必需 | **Lhmr（lhmiracleroad）2.0+**、**Iron's Spellbooks 3.16+**、**Spell Reaction 1.0.9+**、Forge 47.x / MC 1.20.1 |
+| 必需 | **Lhmr（lhmiracleroad）2.0+**（已在 2.8 验证）、**Iron's Spellbooks 3.16+**、**Spell Reaction 1.0.9+**、Forge 47.x / MC 1.20.1 |
 | 可选 | 各学派提供者：Traveloptics、L_Ender's Cataclysm（cataclysm_spellbooks）、Wind Spellbooks、GTBC Geomancy Plus、Farmer's Spell、ISS Elden Ring、Wizard Terra Curios、Alshanex's Familiars（tunes_n_tomes）… |
 
 缺少某个学派提供者时，对应学派自动隐藏，不会报错。
@@ -46,7 +46,7 @@
 ## 安装
 
 1. 把 `lhmr_transmute-x.y.z.jar` 放进 `mods/`
-2. 需要 `Lhmr 2.0+`：职业与属性已改为 `config/lhmiracleroad/` 下的配置文件
+2. 需要 `Lhmr 2.0+`（已在 2.8 验证）：职业与属性已改为 `config/lhmiracleroad/` 下的配置文件
 3. 可选：本仓库 Release 里附带的资源包（中文属性名/学派名）
 
 ## 配置

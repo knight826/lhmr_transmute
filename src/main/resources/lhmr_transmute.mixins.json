@@ -4,6 +4,7 @@
   "package": "com.lhmr.transmute.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "AttributeGemMixin",
     "GemToolMixin",
     "PodiumTierMixin",
     "SpellReactionTextMixin",

@@ -139,7 +139,7 @@ if (-not $OutName) {
         $m = Select-String -Path $toml -Pattern '^\s*version\s*=\s*"([^"]+)"' | Select-Object -First 1
         if ($m) { $ver = $m.Matches[0].Groups[1].Value }
     }
-    $OutName = "lhmr_transmute-$ver-schools.jar"
+    $OutName = "lhmr_transmute-$ver.jar"
 }
 if (-not $OutDir) { $OutDir = Join-Path $Root 'dist' }
 

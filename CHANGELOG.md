@@ -2,6 +2,26 @@
 
 > 每个版本先中文、后英文。 / Each version lists Chinese first, then English.
 
+## 3.2.7 — 2026-12-22
+
+**中文**
+
+- **适配 Lhmr 2.8**：
+  - 强化台质变判定从 `itemIsWeaponsAll` 迁移到 `canInfuseWeapon` 后，继续支持法杖与盔甲使用本模组 17 种质变石和砥石；法杖、盔甲放置 Lhmr 原版质变石仍会被拦截。
+  - 适配 2.8 对法杖的专门排除（`AttributeGem.attributeStrengthen` 与 `GemTool.getInfusion`），恢复法杖质变的写入与读取，砥石清除、学派描边与弹射物拖尾继续生效。
+  - 质变石分级模式（`gems.use_gem_tiers=true`）补充 2.8 新增强化石档位：`meteoric_iron_gravel` 为 2 档，`meteoric_iron_gem` 与 `meteorite_core` 为 3 档。
+  - Lhmr 2.8 强化上限提升至 +25；本模组法杖与盔甲加成仍按 `初始值 × (1 + 强化等级/10)` 成长（+25 时为 3.5 倍）。
+- **兼容性与验证**：在 Lhmr 2.8 / Iron's Spells 3.16.5 / Spell Reaction 1.1.2 下通过 7 项游戏内测试清单；依赖区间仍为 Lhmr `[2.0,)`，无数据格式、配置项或存档迁移。
+
+**English**
+
+- **Lhmr 2.8 support**:
+  - The podium transmutation check moved from `itemIsWeaponsAll` to `canInfuseWeapon`; staves and armor still accept this mod's 17 transmutation gems and the whetstone, while native Lhmr gems remain blocked on them.
+  - Adapted to Lhmr 2.8's staff-specific exclusions (`AttributeGem.attributeStrengthen` and `GemTool.getInfusion`), restoring staff transmutation writing/reading, whetstone removal, school outlines and projectile trails.
+  - Gem tier mode (`gems.use_gem_tiers=true`) now maps 2.8's new strengthen materials: `meteoric_iron_gravel` to tier 2, and `meteoric_iron_gem` / `meteorite_core` to tier 3.
+  - Lhmr 2.8 raises the strengthen cap to +25; staff/armor bonuses still scale as `base × (1 + level/10)` (3.5× base at +25).
+- **Compatibility and testing**: Passed the 7-item in-game checklist on Lhmr 2.8 / Iron's Spells 3.16.5 / Spell Reaction 1.1.2; dependency range remains Lhmr `[2.0,)`, with no data format, config key or save migration.
+
 ## 3.2.6-fix1 — 2026-12-16
 
 **中文**
