@@ -20,9 +20,9 @@ public final class TransmuteHelper {
 
     private static final Map<String, Boolean> DAMAGE_TYPE_CACHE = new ConcurrentHashMap<>();
 
-    /** lhmr 自己的法杖表（配置里可增删）。 */
+    /** LHWS（原 lhmr 武器强化模块）的法杖表标签。 */
     private static final TagKey<Item> LHMR_MAGIC_STAFF =
-            TagKey.m_203882_(Registries.f_256913_, new ResourceLocation("lhmiracleroad", "magic_staff"));
+            TagKey.m_203882_(Registries.f_256913_, new ResourceLocation("lhweaponstrengthen", "magic_staff"));
 
     /** ISS 的法杖标签，附属 mod 一般会把自家法杖并进来。 */
     private static final TagKey<Item> ISS_STAFF =
@@ -34,7 +34,7 @@ public final class TransmuteHelper {
     /**
      * 是否法杖。
      *
-     * <p>lhmr 只认 {@code config/lhmiracleroad/strengthen/weapon_types.json} 里的
+     * <p>LHWS 只认 {@code config/lhweaponstrengthen/strengthen/weapon_types.json} 里的
      * {@code magic_staff} 列表（默认 6 把 ISS 法杖），别的 mod 的法杖进不了强化台。
      * 这里放宽成四选一：lhmr 的 {@code #magic_staff} 标签、ISS 的 {@code #staff} 标签、
      * ISS 的 {@code StaffItem}（traveloptics / 艾尔登法环等继承它），
@@ -43,6 +43,13 @@ public final class TransmuteHelper {
     public static boolean isStaff(ItemStack stack) {
         if (stack == null || stack.m_41619_()) {
             return false;
+        }
+        try {
+            if (dev.lhkongyu.lhweaponstrengthen.tool.LHWeaponStrengthenTool.itemIsMagicStaff(stack)) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+            // 配置尚未加载时退回下面的标签/类型判断
         }
         if (stack.m_204117_(LHMR_MAGIC_STAFF) || stack.m_204117_(ISS_STAFF)) {
             return true;

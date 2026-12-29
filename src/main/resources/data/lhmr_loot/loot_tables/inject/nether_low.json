@@ -13,7 +13,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:meteoric_iron_fragment",
+          "name": "lhweaponstrengthen:meteoric_iron_fragment",
           "weight": 35,
           "functions": [
             {
@@ -29,72 +29,72 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:meteoric_iron_big_fragment",
+          "name": "lhweaponstrengthen:meteoric_iron_big_fragment",
           "weight": 18
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:meteoric_iron_block",
+          "name": "lhweaponstrengthen:meteoric_iron_block",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:whetstone",
+          "name": "lhweaponstrengthen:whetstone",
           "weight": 8
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:flame_gem",
+          "name": "lhweaponstrengthen:flame_gem",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:ice_gem",
+          "name": "lhweaponstrengthen:ice_gem",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:sharp_gem",
+          "name": "lhweaponstrengthen:sharp_gem",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:poison_gem",
+          "name": "lhweaponstrengthen:poison_gem",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:blood_gem",
+          "name": "lhweaponstrengthen:blood_gem",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:heavy_gem",
+          "name": "lhweaponstrengthen:heavy_gem",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:soul_gem",
+          "name": "lhweaponstrengthen:soul_gem",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:holy_gem",
+          "name": "lhweaponstrengthen:holy_gem",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:dark_gem",
+          "name": "lhweaponstrengthen:dark_gem",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:lightning_gem",
+          "name": "lhweaponstrengthen:lightning_gem",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:ancient_core",
+          "name": "lhweaponstrengthen:ancient_core",
           "weight": 1
         }
       ]

@@ -2,6 +2,30 @@
 
 > 每个版本先中文、后英文。 / Each version lists Chinese first, then English.
 
+## 4.0.0 — 2026-12-29
+
+**中文**
+
+- **适配 Lhmr 3.0 拆分，新增必选前置 LH Weapon Strengthen (LHWS) v1.1.0+**：
+  - 从 v4.0.0 起，本模组需要 **Lhmr (lhmiracleroad) v3.0+** 与 **LH Weapon Strengthen (lhweaponstrengthen) v1.1.0+** 作为前置。
+  - Lhmr 3.0 将武器质变、强化石、重锤与相关属性拆分到 LHWS；本模组的强化台判定、质变读写、砥石清除、描边/拖尾与 17 学派支持已全部迁移到 `lhweaponstrengthen` 命名空间与类。
+  - 物品 ID、标签与语言键同步迁移到 `lhweaponstrengthen`；`mods.toml` 依赖更新为 Lhmr `[3.0,)` 与 LHWS `[1.0.0,2)`。
+  - 旧数据包/资源包/存档若仍引用 Lhmr 2.x 时代的旧物品 ID，需要同步迁移；本模组的配置项与数值玩法不变。
+- **兼容性与验证**：
+  - 对照 Lhmr 3.0 与 LHWS 1.1.0/1.2.0 源码完成 API 与 Mixin 目标核对，并通过完整安装测试清单（强化台、质变读写、砥石清除、描边/拖尾、数值与法术反应）。
+  - 产物：`lhmr_transmute-4.0.0.jar`（112 entries，24 个 Java 源文件）。
+
+**English**
+
+- **Lhmr 3.0 split support with new mandatory prerequisite LH Weapon Strengthen (LHWS) v1.1.0+**:
+  - Starting with v4.0.0, this mod requires **Lhmr (lhmiracleroad) v3.0+** and **LH Weapon Strengthen (lhweaponstrengthen) v1.1.0+**.
+  - Lhmr 3.0 moved weapon transmutation, strengthen stones, hammers and related attributes to LHWS. Podium eligibility checks, transmutation read/write, whetstone removal, outlines/trails and all 17 schools have been migrated to the `lhweaponstrengthen` namespace and classes.
+  - Item IDs, tags and language keys were migrated to `lhweaponstrengthen`; `mods.toml` dependencies are now Lhmr `[3.0,)` and LHWS `[1.0.0,2)`.
+  - External datapacks, resource packs and saves that still reference Lhmr 2.x-era item IDs must be migrated; this mod's config keys and gameplay values are unchanged.
+- **Compatibility and verification**:
+  - API and Mixin targets were checked against Lhmr 3.0 and LHWS 1.1.0/1.2.0 sources, and the full in-game verification checklist passed (podium, transmutation read/write, whetstone removal, outlines/trails, values and spell reactions).
+  - Artifact: `lhmr_transmute-4.0.0.jar` (112 entries, 24 Java source files).
+
 ## 3.2.7 — 2026-12-22
 
 **中文**

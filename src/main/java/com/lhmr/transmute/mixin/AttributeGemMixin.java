@@ -8,14 +8,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.lhmr.transmute.TransmuteHelper;
 import com.lhmr.transmute.TransmuteSchool;
 
-import dev.lhkongyu.lhmiracleroad.items.gem.AttributeGem;
-import dev.lhkongyu.lhmiracleroad.tool.GemTool;
-import dev.lhkongyu.lhmiracleroad.tool.LHMiracleRoadTool;
+import dev.lhkongyu.lhweaponstrengthen.items.gem.AttributeGem;
+import dev.lhkongyu.lhweaponstrengthen.tool.GemTool;
+import dev.lhkongyu.lhweaponstrengthen.tool.LHWeaponStrengthenTool;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * lhmr 2.8 的 {@code AttributeGem.attributeStrengthen} 开头对法杖直接返回空，
+ * LHWS（lhmr 3.0 拆分出的武器强化模组）的 {@code AttributeGem.attributeStrengthen} 开头对法杖直接返回空，
  * 使强化台放行后的法杖/盔甲质变无法写入 {@code lh_gem.type}。
  * 这里仅当底装备是法杖且石头是本模组的 {@code spell_*} 时，复刻写入逻辑。
  */
@@ -34,12 +34,12 @@ public abstract class AttributeGemMixin {
         if (GemTool.hasFixedInfusion(base)) {
             return;
         }
-        if (!LHMiracleRoadTool.itemIsMagicStaff(base) && !TransmuteHelper.isStaff(base)) {
+        if (!LHWeaponStrengthenTool.itemIsMagicStaff(base) && !TransmuteHelper.isStaff(base)) {
             return;
         }
         CompoundTag tag = base.m_41737_("lh_gem");
         String gemId = lhmr_transmute$itemId(gem);
-        if ("lhmiracleroad:whetstone".equals(gemId) && tag != null && tag.m_128441_("type")) {
+        if ("lhweaponstrengthen:whetstone".equals(gemId) && tag != null && tag.m_128441_("type")) {
             ItemStack out = base.m_41777_();
             out.m_41698_("lh_gem").m_128473_("type");
             cir.setReturnValue(out);

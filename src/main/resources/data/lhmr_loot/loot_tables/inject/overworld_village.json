@@ -13,7 +13,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:meteoric_iron_fragment",
+          "name": "lhweaponstrengthen:meteoric_iron_fragment",
           "weight": 55,
           "functions": [
             {
@@ -29,37 +29,37 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:whetstone",
+          "name": "lhweaponstrengthen:whetstone",
           "weight": 20
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:flame_gem",
+          "name": "lhweaponstrengthen:flame_gem",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:ice_gem",
+          "name": "lhweaponstrengthen:ice_gem",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:sharp_gem",
+          "name": "lhweaponstrengthen:sharp_gem",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:poison_gem",
+          "name": "lhweaponstrengthen:poison_gem",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:blood_gem",
+          "name": "lhweaponstrengthen:blood_gem",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "lhmiracleroad:heavy_gem",
+          "name": "lhweaponstrengthen:heavy_gem",
           "weight": 3
         }
       ]

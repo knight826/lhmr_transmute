@@ -13,7 +13,7 @@
   PYTHON       python 可执行文件
 
 前置（必须装在 MC_INSTANCE\mods 里）：
-  Lhmr、Iron's Spells 'n Spellbooks、Spell Reaction、L_Ender's Cataclysm、
+  Lhmr 3.0+、LH Weapon Strengthen 1.1.0+、Iron's Spells 'n Spellbooks、Spell Reaction、L_Ender's Cataclysm、
   traveloptics、wind_spellbooks、gtbcs_geomancy_plus
 #>
 param(
@@ -82,6 +82,7 @@ $Netty     = Need-Lib 'io\netty\netty-buffer' 'netty-buffer-*.jar'         'nett
 $NettyCommon = Need-Lib 'io\netty\netty-common' 'netty-common-*.jar'       'netty-common'
 
 $LhmrJar = Need-Mod 'lhmiracleroad-forge-1.20.1-*.jar' 'Lhmr'
+$LhwsJar = Need-Mod 'lhweaponstrengthen-forge-*.jar' 'LH Weapon Strengthen'
 $IssJar  = Need-Mod 'irons_spellbooks-1.20.1-*.jar'    "Iron's Spells 'n Spellbooks"
 $SrJar   = Need-Mod 'spell_reaction-*.jar'             'Spell Reaction'
 $CataJar = Need-Mod 'L_Enders_Cataclysm-*.jar'         "L_Ender's Cataclysm"
@@ -150,7 +151,7 @@ if (Test-Path $Classes) { Remove-Item $Classes -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $Classes | Out-Null
 New-Item -ItemType Directory -Force -Path $OutDir  | Out-Null
 
-$cp = "$Srg;$Forge;$Fml;$FmlCore;$EventBus;$Mixin;$SrJar;$LhmrJar;$IssJar;$CataJar;$TravJar;$WindJar;$GeoJar;$Joml;$NightCore;$NightToml;$Netty;$NettyCommon;$Spi;$Dfu;$Guava;$Slf4j;$Brig"
+$cp = "$Srg;$Forge;$Fml;$FmlCore;$EventBus;$Mixin;$SrJar;$LhmrJar;$LhwsJar;$IssJar;$CataJar;$TravJar;$WindJar;$GeoJar;$Joml;$NightCore;$NightToml;$Netty;$NettyCommon;$Spi;$Dfu;$Guava;$Slf4j;$Brig"
 $srcs = Get-ChildItem -Path (Join-Path $Root 'src\main\java') -Recurse -Filter *.java |
         ForEach-Object { $_.FullName }
 

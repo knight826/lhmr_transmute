@@ -76,7 +76,7 @@ public final class LhmrTransmute {
     public static void onServerStarted(ServerStartedEvent event) {
         try {
             TagKey<Item> gemTag = TagKey.m_203882_(Registries.f_256913_,
-                    new ResourceLocation("lhmiracleroad", "gem"));
+                    new ResourceLocation("lhweaponstrengthen", "gem"));
 
             List<String> failures = new ArrayList<>();
             for (TransmuteSchool school : TransmuteSchool.ALL.values()) {
@@ -86,7 +86,7 @@ public final class LhmrTransmute {
                     continue;
                 }
                 ItemStack stack = new ItemStack(item);
-                String type = dev.lhkongyu.lhmiracleroad.tool.GemTool.getGemType(stack);
+                String type = dev.lhkongyu.lhweaponstrengthen.tool.GemTool.getGemType(stack);
                 boolean recognized = school.type().equals(type);
                 boolean inTag = stack.m_204117_(gemTag);
                 boolean attributeReady = TransmuteAttributes.of(school.id()).isPresent();

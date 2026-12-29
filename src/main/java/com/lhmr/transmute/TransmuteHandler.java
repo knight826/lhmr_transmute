@@ -31,7 +31,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  *     ATTACK_DAMAGE −攻击力/2
  *
  *   远程武器（弓 / 弩，参考 lhmr 原生远程质变）
- *     lhmiracleroad:ranged_damage ×0.9（−10% 远程攻击力）
+ *     lhweaponstrengthen:ranged_damage ×0.9（−10% 远程攻击力）
  *     lhmr_transmute:spell_&lt;流派&gt;_attribute_damage + 5 × (1 + 强化等级/10)
  *
  *   法杖（参考「物理面板降为 1 + 学派法强」）
@@ -104,7 +104,7 @@ public final class TransmuteHandler {
 
     /** lhmr 的「远程攻击力」属性（2.3 才有，取不到就只走伤害部分）。 */
     private static final ResourceLocation RANGED_DAMAGE_ID =
-            new ResourceLocation("lhmiracleroad", "ranged_damage");
+            new ResourceLocation("lhweaponstrengthen", "ranged_damage");
 
     /** 盔甲统一用通用的法术抗性（饕魔等少数流派没有自己的抗性属性）。 */
     private static final ResourceLocation GENERIC_SPELL_RESIST =

@@ -7,7 +7,8 @@
 
 | 模组 | 作者 | 许可 | 本模组如何使用 |
 |---|---|---|---|
-| Lhmr（lh_miracle_road） | lhkongyu | **GPL-3.0** | 质变 NBT 读写、强化台判定（Mixin 注入 `WeaponPodiumMenu` / `GemTool`）、属性命名空间 |
+| Lhmr（lh_miracle_road） | lhkongyu | **GPL-3.0** | 职业、属性与通用物品体系（`lhmiracleroad` 命名空间） |
+| LH Weapon Strengthen（lhweaponstrengthen） | lhkongyu | **GPL-3.0** | 质变 NBT 读写、强化台判定（Mixin 注入 `WeaponPodiumMenu` / `GemTool`）、强化石、重锤与属性命名空间 |
 | Spell Reaction | Inolia Zaicek | All Rights Reserved（反应提示注入**已获作者授权**） | 派系附着/反应、反应提示（Mixin 注入 `SRUtil.matchReaction`）、Patchouli 手册追加条目 |
 | Iron's Spells & Spellbooks | Iron | All Rights Reserved | `SpellDamageSource` / `DamageSources` / 法术强度属性 |
 | 各附属学派模组 | 各自作者 | 见各自 `mods.toml` | 法术强度属性、伤害类型 |

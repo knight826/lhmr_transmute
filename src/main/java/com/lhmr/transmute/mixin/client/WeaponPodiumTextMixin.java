@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.lhmr.transmute.TransmuteHelper;
 
-import dev.lhkongyu.lhmiracleroad.client.screen.weaponPodium.WeaponPodiumMenu;
-import dev.lhkongyu.lhmiracleroad.client.screen.weaponPodium.WeaponPodiumScreen;
+import dev.lhkongyu.lhweaponstrengthen.client.screen.weaponPodium.WeaponPodiumMenu;
+import dev.lhkongyu.lhweaponstrengthen.client.screen.weaponPodium.WeaponPodiumScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
  * 强化台错误文案（v3.2.6-test5）。
  *
  * <p>lhmr 对所有「不能质变」的情况都复用同一个 lang 键
- * {@code tooltip.lhmiracleroad.weapon_podium.not_metamorphosis}。当台上是法杖或盔甲时，
+ * {@code tooltip.lhweaponstrengthen.weapon_podium.not_metamorphosis}。当台上是法杖或盔甲时，
  * 这个文案会误导成「这件装备不能质变」，所以这里把它换成
  * 「此物品不适用这项质变」（{@code lhmr_transmute.podium.not_applicable}，中英各一份）。</p>
  *
@@ -32,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
 @Mixin(WeaponPodiumScreen.class)
 public abstract class WeaponPodiumTextMixin {
 
-    private static final String ORIGINAL = "tooltip.lhmiracleroad.weapon_podium.not_metamorphosis";
+    private static final String ORIGINAL = "tooltip.lhweaponstrengthen.weapon_podium.not_metamorphosis";
     private static final String REPLACEMENT = "lhmr_transmute.podium.not_applicable";
 
     private static final Field F_MENU = lhmr_transmute$findMenu();

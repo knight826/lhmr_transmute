@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.lhmr.transmute.TransmuteHelper;
 import com.lhmr.transmute.TransmuteSchool;
 
-import dev.lhkongyu.lhmiracleroad.client.screen.weaponPodium.WeaponPodiumError;
-import dev.lhkongyu.lhmiracleroad.client.screen.weaponPodium.WeaponPodiumMenu;
+import dev.lhkongyu.lhweaponstrengthen.client.screen.weaponPodium.WeaponPodiumError;
+import dev.lhkongyu.lhweaponstrengthen.client.screen.weaponPodium.WeaponPodiumMenu;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.ItemCombinerMenu;
@@ -48,13 +48,13 @@ public abstract class PodiumTierMixin {
 
     /** 1 档宝石（原版 7 个）。我们的 1 档流派另按 {@link TransmuteSchool#tier()} 判定。 */
     private static final java.util.Set<String> TIER_ONE_GEMS = java.util.Set.of(
-            "lhmiracleroad:flame_gem",
-            "lhmiracleroad:ice_gem",
-            "lhmiracleroad:poison_gem",
-            "lhmiracleroad:blood_gem",
-            "lhmiracleroad:sharp_gem",
-            "lhmiracleroad:heavy_gem",
-            "lhmiracleroad:whetstone");
+            "lhweaponstrengthen:flame_gem",
+            "lhweaponstrengthen:ice_gem",
+            "lhweaponstrengthen:poison_gem",
+            "lhweaponstrengthen:blood_gem",
+            "lhweaponstrengthen:sharp_gem",
+            "lhweaponstrengthen:heavy_gem",
+            "lhweaponstrengthen:whetstone");
 
     /** lhmr 原版 10 种质变类型（`GemTool.getGemType` 的返回值）。 */
     private static final java.util.Set<String> NATIVE_GEM_TYPES = java.util.Set.of(
@@ -62,7 +62,7 @@ public abstract class PodiumTierMixin {
 
     private static final net.minecraft.tags.TagKey<Item> MAGIC_STAFF_TAG =
             net.minecraft.tags.TagKey.m_203882_(net.minecraft.core.registries.Registries.f_256913_,
-                    new ResourceLocation("lhmiracleroad", "magic_staff"));
+                    new ResourceLocation("lhweaponstrengthen", "magic_staff"));
 
     private static Field lhmr_transmute$findDeclared(Class<?> owner, String name) {
         try {
@@ -130,7 +130,7 @@ public abstract class PodiumTierMixin {
     private static boolean lhmr_transmute$isNativeGem(ItemStack gem) {
         String type;
         try {
-            type = dev.lhkongyu.lhmiracleroad.tool.GemTool.getGemType(gem);
+            type = dev.lhkongyu.lhweaponstrengthen.tool.GemTool.getGemType(gem);
         } catch (Throwable ignored) {
             return false;
         }
@@ -144,7 +144,7 @@ public abstract class PodiumTierMixin {
 
     /** 砥石：永远放行，用来清除质变。 */
     private static boolean lhmr_transmute$isWhetstone(ItemStack gem) {
-        return !gem.m_41619_() && "lhmiracleroad:whetstone".equals(lhmr_transmute$itemId(gem));
+        return !gem.m_41619_() && "lhweaponstrengthen:whetstone".equals(lhmr_transmute$itemId(gem));
     }
 
     private static String lhmr_transmute$itemId(ItemStack stack) {
@@ -157,19 +157,19 @@ public abstract class PodiumTierMixin {
 
     private static int lhmr_transmute$hammerTier(ItemStack hammer) {
         return switch (lhmr_transmute$itemId(hammer)) {
-            case "lhmiracleroad:hammer_iron" -> 1;
-            case "lhmiracleroad:hammer_netherite" -> 2;
-            case "lhmiracleroad:hammer_ancient" -> 3;
+            case "lhweaponstrengthen:hammer_iron" -> 1;
+            case "lhweaponstrengthen:hammer_netherite" -> 2;
+            case "lhweaponstrengthen:hammer_ancient" -> 3;
             default -> 0;
         };
     }
 
     private static int lhmr_transmute$strengthenTier(ItemStack gem) {
         return switch (lhmr_transmute$itemId(gem)) {
-            case "lhmiracleroad:meteoric_iron_fragment" -> 1;
-            case "lhmiracleroad:meteoric_iron_big_fragment", "lhmiracleroad:meteoric_iron_gravel" -> 2;
-            case "lhmiracleroad:meteoric_iron_block", "lhmiracleroad:meteoric_iron_gem",
-                 "lhmiracleroad:meteorite_disk", "lhmiracleroad:meteorite_core" -> 3;
+            case "lhweaponstrengthen:meteoric_iron_fragment" -> 1;
+            case "lhweaponstrengthen:meteoric_iron_big_fragment", "lhweaponstrengthen:meteoric_iron_gravel" -> 2;
+            case "lhweaponstrengthen:meteoric_iron_block", "lhweaponstrengthen:meteoric_iron_gem",
+                 "lhweaponstrengthen:meteorite_disk", "lhweaponstrengthen:meteorite_core" -> 3;
             default -> 0;
         };
     }
@@ -196,11 +196,11 @@ public abstract class PodiumTierMixin {
             return tiers ? strengthen : 0;
         }
         return switch (lhmr_transmute$itemId(gem)) {
-            case "lhmiracleroad:flame_gem", "lhmiracleroad:ice_gem", "lhmiracleroad:poison_gem",
-                 "lhmiracleroad:blood_gem", "lhmiracleroad:sharp_gem", "lhmiracleroad:heavy_gem",
-                 "lhmiracleroad:whetstone" -> tiers ? 1 : 2;
-            case "lhmiracleroad:lightning_gem", "lhmiracleroad:dark_gem" -> tiers ? 2 : 3;
-            case "lhmiracleroad:holy_gem", "lhmiracleroad:soul_gem" -> 3;
+            case "lhweaponstrengthen:flame_gem", "lhweaponstrengthen:ice_gem", "lhweaponstrengthen:poison_gem",
+                 "lhweaponstrengthen:blood_gem", "lhweaponstrengthen:sharp_gem", "lhweaponstrengthen:heavy_gem",
+                 "lhweaponstrengthen:whetstone" -> tiers ? 1 : 2;
+            case "lhweaponstrengthen:lightning_gem", "lhweaponstrengthen:dark_gem" -> tiers ? 2 : 3;
+            case "lhweaponstrengthen:holy_gem", "lhweaponstrengthen:soul_gem" -> 3;
             default -> 0;
         };
     }
@@ -246,7 +246,7 @@ public abstract class PodiumTierMixin {
         if (!matches) {
             return false;
         }
-        if (!lhmr_transmute$itemId(stack).equals("lhmiracleroad:hammer_iron")) {
+        if (!lhmr_transmute$itemId(stack).equals("lhweaponstrengthen:hammer_iron")) {
             return true;
         }
         // 配置关闭时保持 lhmr 原版规则：铁重锤一律「锤等级不足」
@@ -269,37 +269,7 @@ public abstract class PodiumTierMixin {
     }
 
     /**
-     * 质变对象放行（v3.2.6-test5）。
-     *
-     * <p>lhmr 2.3 把法杖加进了「能放进强化台」的判定（{@code itemIsWeaponsAndEquipmentAll}
-     * 里 {@code || itemIsMagicStaff}），但质变这条分支仍走 {@code itemIsWeaponsAll}
-     * （只认近战 + 弓弩），于是法杖/盔甲放上质变石就报「不可质变」。</p>
-     *
-     * <p>这里把质变分支的判定改成「原判定 || （是法杖或盔甲 且 石头是我们的 或 砥石）」。
-     * 原版质变石对法杖/盔甲不透传 → 走 lhmr 自己的 {@code NOT_METAMORPHOSIS}。</p>
-     */
-    @Redirect(
-            method = "m_6640_",
-            require = 0,
-            at = @At(value = "INVOKE",
-                    target = "Ldev/lhkongyu/lhmiracleroad/tool/LHMiracleRoadTool;itemIsWeaponsAll(Lnet/minecraft/world/item/ItemStack;)Z"))
-    private boolean lhmr_transmute$allowStaffAndArmorMetamorphosis(ItemStack stack) {
-        if (dev.lhkongyu.lhmiracleroad.tool.LHMiracleRoadTool.itemIsWeaponsAll(stack)) {
-            return true;
-        }
-        Container input = this.lhmr_transmute$input();
-        if (input == null) {
-            return false;
-        }
-        ItemStack gem = input.m_8020_(1);
-        if (!lhmr_transmute$isOurs(gem) && !lhmr_transmute$isWhetstone(gem)) {
-            return false;
-        }
-        return lhmr_transmute$isMagicStaff(stack) || lhmr_transmute$isArmor(stack);
-    }
-
-    /**
-     * lhmr 2.8（以及源码 2.7.1）把质变分支的对象判定换成
+     * lhmr 2.8 起及 LHWS 1.1.0 的质变分支对象判定是
      * {@code canInfuseWeapon}（排除法杖、仅近战/远程）。
      * 旧的 {@code itemIsWeaponsAll} redirect 不再命中，这里补同语义的放行。
      */
@@ -307,9 +277,9 @@ public abstract class PodiumTierMixin {
             method = "m_6640_",
             require = 0,
             at = @At(value = "INVOKE",
-                    target = "Ldev/lhkongyu/lhmiracleroad/tool/LHMiracleRoadTool;canInfuseWeapon(Lnet/minecraft/world/item/ItemStack;)Z"))
+                    target = "Ldev/lhkongyu/lhweaponstrengthen/tool/LHWeaponStrengthenTool;canInfuseWeapon(Lnet/minecraft/world/item/ItemStack;)Z"))
     private boolean lhmr_transmute$allowStaffAndArmorMetamorphosisV28(ItemStack stack) {
-        if (dev.lhkongyu.lhmiracleroad.tool.LHMiracleRoadTool.canInfuseWeapon(stack)) {
+        if (dev.lhkongyu.lhweaponstrengthen.tool.LHWeaponStrengthenTool.canInfuseWeapon(stack)) {
             return true;
         }
         Container input = this.lhmr_transmute$input();

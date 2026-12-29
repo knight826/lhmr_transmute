@@ -6,6 +6,8 @@
 
 ![icon](src/main/resources/logo.png)
 
+> **v4.0.0 及以上版本前置要求**：需要 [Lhmr（lhmiracleroad）v3.0+](https://www.curseforge.com/minecraft/mc-mods/lh-miracle-road) 及 [LH Weapon Strengthen（lhweaponstrengthen）v1.1.0+](https://www.curseforge.com/minecraft/mc-mods/lh-weapon-strengthen)。
+
 ## 它做什么
 
 1. 在 **Lhmr 的武器强化台**里，把「学派标志物」放进宝石槽 + 一把 **下界合金重锤 / 远古重锤**，即可把武器质变为对应学派（后缀显示为「钻石剑 炽焰」这种形式）。
@@ -20,7 +22,7 @@
    - 盔甲：`+5% → +10%` 该学派法术强度、`+5% → +10%` 通用法术抗性
    - 括号里的区间按强化等级成长：`初始值 × (1 + 强化等级/10)`
    - 法杖与盔甲只接受本模组的 17 种质变石；第三方法杖（`StaffItem` / `CastingItem` / 标签）也能放进强化台
-5. **描边与拖尾**：质变武器显示学派颜色描边，质变弓射出的箭带同色粒子拖尾（需 Lhmr 2.4+，通过 `GemVisualRegistry` 注册）。
+5. **描边与拖尾**：质变武器显示学派颜色描边，质变弓射出的箭带同色粒子拖尾（由 LHWS 1.1.0+ 的 `GemVisualRegistry` 提供）。
 
 ## 17 个学派与触发物
 
@@ -32,13 +34,13 @@
 | **下界合金重锤** | 炽焰（烈焰棒）· 冰霜（冰封骨头）· 雷霆（雷电瓶）· 岩土（泥峭棒）· 源流（珍珠）· 末影（末影珍珠） |
 | **远古重锤** | 邪术（回响碎片）· 深渊（晶化珊瑚）· 猩红（猩红精华瓶） |
 
-原版 Lhmr 的 10 种质变石（火焰 / 冰霜 / 毒 / 血 / 锋利 / 沉重 / 神圣 / 灵魂 / 闪电 / 暗影）与砥石仍按原版分级工作；两者共用同一个 `lh_gem.type` 槽位，**一个武器只能有一种质变**。
+原版 LHWS 的 10 种质变石（火焰 / 冰霜 / 毒 / 血 / 锋利 / 沉重 / 神圣 / 灵魂 / 闪电 / 暗影）与砥石仍按原版分级工作；两者共用同一个 `lh_gem.type` 槽位，**一个武器只能有一种质变**。
 
 ## 需求
 
 | 类型 | 模组 |
 |---|---|
-| 必需 | **Lhmr（lhmiracleroad）2.0+**（已在 2.8 验证）、**Iron's Spellbooks 3.16+**、**Spell Reaction 1.0.9+**、Forge 47.x / MC 1.20.1 |
+| 必需 | **Lhmr（lhmiracleroad）3.0+**、**LH Weapon Strengthen（lhweaponstrengthen）1.1.0+**、**Iron's Spellbooks 3.16+**、**Spell Reaction 1.0.9+**、Forge 47.x / MC 1.20.1 |
 | 可选 | 各学派提供者：Traveloptics、L_Ender's Cataclysm（cataclysm_spellbooks）、Wind Spellbooks、GTBC Geomancy Plus、Farmer's Spell、ISS Elden Ring、Wizard Terra Curios、Alshanex's Familiars（tunes_n_tomes）… |
 
 缺少某个学派提供者时，对应学派自动隐藏，不会报错。
@@ -46,7 +48,7 @@
 ## 安装
 
 1. 把 `lhmr_transmute-x.y.z.jar` 放进 `mods/`
-2. 需要 `Lhmr 2.0+`（已在 2.8 验证）：职业与属性已改为 `config/lhmiracleroad/` 下的配置文件
+2. v4.0.0 起需要 `Lhmr 3.0+` 与 `LH Weapon Strengthen 1.1.0+`（本模组 v3.x 才使用 Lhmr 2.x 时代的接口）
 3. 可选：本仓库 Release 里附带的资源包（中文属性名/学派名）
 
 ## 配置
@@ -55,7 +57,7 @@
 
 | 键 | 默认 | 作用 |
 |---|---|---|
-| `gems.use_gem_tiers` | `false` | 质变石是否用本模组的三档分配；关 = Lhmr 原版分级 |
+| `gems.use_gem_tiers` | `false` | 质变石是否用本模组的三档分配；关 = LHWS 原版分级 |
 | `reactions.enable_gluttony_glintstone` | `true` | 饕魔 / 辉石反应是否生效 |
 | `reactions.simplified_gluttony_glintstone` | `false` | 这两派系用 13 条细则还是 2 条通用反应 |
 | `reactions.short_reaction_text` | `false` | 反应提示用本模组短文本（`反应名：效果`）；关 = Spell Reaction 原本文本 |
@@ -79,7 +81,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 - 本模组以 **GPL-3.0** 发布，全文见 `LICENSE`；第三方组件与致谢见 `THIRD_PARTY_NOTICES.md`。
 - 特别感谢：
-  - **Lhmr（lhmiracleroad）** 作者 —— 强化台、质变与属性体系
+  - **Lhmr（lhmiracleroad）与 LH Weapon Strengthen（lhweaponstrengthen）** 作者 —— 强化台、质变与属性体系
   - **Spell Reaction** 作者 —— 法术附着与反应框架（本模组对其提示文本做了一处注入，**已获作者授权**）
   - **shuimo0413** —— ISS Elden Ring 与其粒子素材库
 

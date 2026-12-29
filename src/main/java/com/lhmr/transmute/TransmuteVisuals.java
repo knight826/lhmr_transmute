@@ -24,7 +24,7 @@ import java.util.Map;
  */
 public final class TransmuteVisuals {
 
-    private static final String REGISTRY = "dev.lhkongyu.lhmiracleroad.registry.GemVisualRegistry";
+    private static final String REGISTRY = "dev.lhkongyu.lhweaponstrengthen.registry.GemVisualRegistry";
 
     /** 每个学派的描边颜色（ARGB，透明通道给满）。取值照着各学派的标志色。 */
     private static final Map<String, Integer> COLORS = new LinkedHashMap<>();

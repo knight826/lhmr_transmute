@@ -1,16 +1,16 @@
-modLoader="javafml"
+﻿modLoader="javafml"
 loaderVersion="[47,)"
 license="GPL-3.0"
 
 [[mods]]
 modId="lhmr_transmute"
-version="3.2.7"
+version="4.0.0"
 displayName="Lhmr 武器法术质变（17 流派 · 弓弩/法杖/盔甲质变）"
 logoFile="logo.png"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/lhmr-transmute"
 issueTrackerURL="https://github.com/knight826/lhmr_transmute/issues"
 authors="knight826, dsh"
-credits="致敬与致谢：lhmiracleroad 作者 lhkongyu（GPL-3.0）；Spell Reaction 作者 Inolia Zaicek；Iron's Spells & Spellbooks 及其附属学派作者；ISS Elden Ring 及其粒子库作者 shuimo0413（GitHub）。"
+credits="致敬与致谢：lhmiracleroad / lhweaponstrengthen 作者 lhkongyu（GPL-3.0）；Spell Reaction 作者 Inolia Zaicek；Iron's Spells & Spellbooks 及其附属学派作者；ISS Elden Ring 及其粒子库作者 shuimo0413（GitHub）。"
 description='''
 用 lhmr 的强化台，把各流派的「卷轴撰写台标志物」熔进武器，给武器打上法术质变：
 近战伤害减半，命中时追加一段「2 + 武器攻击/2」的对应学派法术伤害。
@@ -52,7 +52,14 @@ config="lhmr_transmute.mixins.json"
 [[dependencies.lhmr_transmute]]
     modId="lhmiracleroad"
     mandatory=true
-    versionRange="[2.0,)"
+    versionRange="[3.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.lhmr_transmute]]
+    modId="lhweaponstrengthen"
+    mandatory=true
+    versionRange="[1.0.0,2)"
     ordering="AFTER"
     side="BOTH"
 

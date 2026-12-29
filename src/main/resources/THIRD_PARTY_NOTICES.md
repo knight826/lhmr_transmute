@@ -7,8 +7,9 @@
 
 | 模组 | 作者 | 许可 | 本模组如何使用 |
 |---|---|---|---|
-| Lhmr（lh_miracle_road） | lhkongyu | **GPL-3.0** | 质变 NBT 读写、强化台判定（Mixin 注入 `WeaponPodiumMenu` / `GemTool`）、属性命名空间 |
-| Spell Reaction | Inolia Zaicek | All Rights Reserved | 派系附着/反应、反应提示（Mixin 注入 `SRUtil.matchReaction`）、Patchouli 手册追加条目 |
+| Lhmr（lh_miracle_road） | lhkongyu | **GPL-3.0** | 职业、属性与通用物品体系（`lhmiracleroad` 命名空间） |
+| LH Weapon Strengthen（lhweaponstrengthen） | lhkongyu | **GPL-3.0** | 质变 NBT 读写、强化台判定（Mixin 注入 `WeaponPodiumMenu` / `GemTool`）、强化石、重锤与属性命名空间 |
+| Spell Reaction | Inolia Zaicek | All Rights Reserved（反应提示注入**已获作者授权**） | 派系附着/反应、反应提示（Mixin 注入 `SRUtil.matchReaction`）、Patchouli 手册追加条目 |
 | Iron's Spells & Spellbooks | Iron | All Rights Reserved | `SpellDamageSource` / `DamageSources` / 法术强度属性 |
 | 各附属学派模组 | 各自作者 | 见各自 `mods.toml` | 法术强度属性、伤害类型 |
 
@@ -21,6 +22,16 @@
 
 MIT 许可要求保留版权与许可声明，故上述素材的原始授权归属 shuimo0413；
 如该仓库另附 `LICENSE` 文件，以其原文为准。
+
+## 特别授权 / Explicit permission
+
+本模组对 Spell Reaction 的 `com.inolia_zaicek.spell_reaction.util.SRUtil#matchReaction` 做了一处 Mixin 注入，
+**仅替换播报到动作栏的提示文本**（判定条件、反应效果、NBT、冷却、网络包均不改动）。
+该注入已获 Spell Reaction 作者 **Inolia Zaicek** 授权（2026-11-22 确认）。授权记录（截图/全文）随发布材料归档，
+不上传到公开仓库以保护对方隐私；如需核对可联系作者本人或本模组维护者。
+
+The Mixin into `SRUtil#matchReaction` only replaces the action-bar text; it was **explicitly permitted by the
+author of Spell Reaction**. Evidence is archived privately with the release materials.
 
 ## 本模组不包含
 

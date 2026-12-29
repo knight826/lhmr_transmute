@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
  * GemTool.getGemType 是静态方法，返回 String；我们只在它返回 null 时补值，
  * 因此完全不干扰原有 11 种质变石。
  */
-@Mixin(targets = "dev.lhkongyu.lhmiracleroad.tool.GemTool")
+@Mixin(targets = "dev.lhkongyu.lhweaponstrengthen.tool.GemTool")
 public abstract class GemToolMixin {
 
     @Inject(
@@ -33,7 +33,7 @@ public abstract class GemToolMixin {
     }
 
     /**
-     * lhmr 2.8 起 {@code getInfusion} 对法杖固定返回空串，导致我们放行质变的法杖
+     * LHWS 起 {@code getInfusion} 对法杖固定返回空串，导致我们放行质变的法杖
      * 读不到自己的流派：描边、弹射物拖尾、砥石清除（createStoneResult 的
      * removableInfusion 判定）都会失效。这里仅在自己的 {@code spell_*} 流派上补回。
      */
